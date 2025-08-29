@@ -2,11 +2,20 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Rocket, Menu, Wrench, Lock } from 'lucide-react';
+import { Rocket, Menu, Wrench, Lock, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { useState } from 'react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -14,8 +23,14 @@ const navLinks = [
   { href: '/about', label: 'About' },
   { href: '/blog', label: 'Blog' },
   { href: '/contact', label: 'Contact' },
-  { href: '/tool', label: 'AI Tool', icon: Wrench },
   { href: '/admin', label: 'Admin', icon: Lock },
+];
+
+const aiFeatures = [
+    { href: '/tool/content-suggester', label: 'Content Suggester' },
+    { href: '/tool/mission-generator', label: 'Mission Idea Generator' },
+    { href: '/tool/technical-manual', label: 'Technical Manual Assistant' },
+    { href: '/tool/crisis-communicator', label: 'Crisis Communicator' },
 ];
 
 export function Header() {
@@ -63,7 +78,32 @@ export function Header() {
           {navLinks.filter(l => !l.icon).map((link) => (
             <NavLink key={link.href} {...link} />
           ))}
-          <SpecialLink href="/tool" label="AI Tool" icon={Wrench} />
+
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="sm" className={cn(pathname.startsWith('/tool') && 'text-primary border-primary')}>
+                AIs <ChevronDown className="ml-2 h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuLabel>Creative Tools</DropdownMenuLabel>
+              <DropdownMenuItem asChild>
+                <Link href="/tool/content-suggester">Content Suggester</Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link href="/tool/mission-generator">Mission Idea Generator</Link>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuLabel>Operational Tools</DropdownMenuLabel>
+              <DropdownMenuItem asChild>
+                <Link href="/tool/technical-manual">Technical Manual Assistant</Link>
+              </DropdownMenuItem>
+               <DropdownMenuItem asChild>
+                <Link href="/tool/crisis-communicator">Crisis Communicator</Link>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+
           <SpecialLink href="/admin" label="Admin" icon={Lock} />
         </nav>
 
@@ -77,7 +117,7 @@ export function Header() {
             </SheetTrigger>
             <SheetContent side="right">
               <SheetHeader>
-                <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
+                <SheetTitle>Navigation</SheetTitle>
               </SheetHeader>
               <div className="flex flex-col gap-6 p-6">
                 <Link href="/" className="flex items-center gap-2 font-bold font-headline text-lg" onClick={() => setSheetOpen(false)}>
@@ -89,7 +129,8 @@ export function Header() {
                       <NavLink key={link.href} {...link} isMobile />
                     ))}
                     <div className="pt-4 space-y-2">
-                      <SpecialLink href="/tool" label="AI Tool" icon={Wrench} isMobile />
+                      <p className="text-sm font-semibold text-muted-foreground">AI Tools</p>
+                      {aiFeatures.map(link => <NavLink key={link.href} {...link} isMobile />)}
                       <SpecialLink href="/admin" label="Admin" icon={Lock} isMobile />
                     </div>
                 </div>

@@ -1,11 +1,40 @@
 import { ContentSuggestionTool } from "@/components/ContentSuggestionTool";
 import { MissionIdeaGenerator } from "@/components/MissionIdeaGenerator";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Lightbulb, Rocket } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { Lightbulb, Rocket, BookOpen, AlertTriangle } from "lucide-react";
+import Link from "next/link";
+
+const aiFeatures = [
+    { 
+        href: '/tool/content-suggester', 
+        label: 'Content Suggester',
+        description: "Get help writing project descriptions and finding keywords.",
+        icon: <Lightbulb />
+    },
+    { 
+        href: '/tool/mission-generator', 
+        label: 'Mission Idea Generator',
+        description: "Brainstorm new space mission concepts from a few keywords.",
+        icon: <Rocket />
+    },
+    {
+        href: '/tool/technical-manual',
+        label: 'Technical Manual Assistant',
+        description: 'Ask questions about a technical document and get instant answers.',
+        icon: <BookOpen />
+    },
+    {
+        href: '/tool/crisis-communicator',
+        label: 'Crisis Communicator',
+        description: 'Generate public relations statements for mission anomalies.',
+        icon: <AlertTriangle />
+    }
+];
 
 export default function AiToolPage() {
   return (
-    <div className="container mx-auto max-w-4xl px-4 py-12 animate-fadeIn">
+    <div className="container mx-auto max-w-5xl px-4 py-12 animate-fadeIn">
       <div className="text-center mb-12">
         <div className="inline-block bg-primary text-primary-foreground p-4 rounded-full mb-4">
             <Lightbulb size={32} />
@@ -16,28 +45,23 @@ export default function AiToolPage() {
         </p>
       </div>
       
-      <Tabs defaultValue="content-suggester" className="w-full">
-        <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="content-suggester">
-            <Lightbulb className="mr-2" /> Content Suggester
-            </TabsTrigger>
-          <TabsTrigger value="mission-generator">
-            <Rocket className="mr-2" /> Mission Idea Generator
-            </TabsTrigger>
-        </TabsList>
-        <TabsContent value="content-suggester" className="pt-6">
-            <p className="text-center text-muted-foreground mb-6">
-                Stuck on how to describe your project? Paste in your current description, and our AI will suggest related topics and keywords to help you expand on your ideas.
-            </p>
-            <ContentSuggestionTool />
-        </TabsContent>
-        <TabsContent value="mission-generator" className="pt-6">
-            <p className="text-center text-muted-foreground mb-6">
-                Need inspiration for a new space mission? Enter a few keywords (like "Mars, exploration, water") and let our AI generate a complete mission concept for you.
-            </p>
-            <MissionIdeaGenerator />
-        </TabsContent>
-      </Tabs>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {aiFeatures.map(feature => (
+            <Link href={feature.href} key={feature.href}>
+                <Card className="h-full hover:border-primary transition-colors hover:shadow-lg">
+                    <CardHeader className="flex flex-row items-center gap-4">
+                        <div className="bg-primary/10 text-primary p-3 rounded-full">
+                            {feature.icon}
+                        </div>
+                        <div>
+                            <CardTitle>{feature.label}</CardTitle>
+                            <CardDescription>{feature.description}</CardDescription>
+                        </div>
+                    </CardHeader>
+                </Card>
+            </Link>
+        ))}
+      </div>
     </div>
   );
 }
