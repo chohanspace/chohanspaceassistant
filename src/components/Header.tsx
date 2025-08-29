@@ -11,10 +11,9 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { ScrollArea } from './ui/scroll-area';
 
 
 const navLinks = [
@@ -86,21 +85,13 @@ export function Header() {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent>
-              <DropdownMenuLabel>Creative Tools</DropdownMenuLabel>
-              <DropdownMenuItem asChild>
-                <Link href="/tool/content-suggester">Content Suggester</Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link href="/tool/mission-generator">Mission Idea Generator</Link>
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuLabel>Operational Tools</DropdownMenuLabel>
-              <DropdownMenuItem asChild>
-                <Link href="/tool/technical-manual">Technical Manual Assistant</Link>
-              </DropdownMenuItem>
-               <DropdownMenuItem asChild>
-                <Link href="/tool/crisis-communicator">Crisis Communicator</Link>
-              </DropdownMenuItem>
+                <ScrollArea className="h-[200px] w-48 rounded-md border p-4">
+                {aiFeatures.map((feature) => (
+                    <DropdownMenuItem key={feature.href} asChild>
+                        <Link href={feature.href}>{feature.label}</Link>
+                    </DropdownMenuItem>
+                ))}
+                </ScrollArea>
             </DropdownMenuContent>
           </DropdownMenu>
 

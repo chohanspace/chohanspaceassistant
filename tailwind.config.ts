@@ -9,6 +9,9 @@ export default {
   ],
   theme: {
     extend: {
+      fontWeight: {
+        'extra-extra-extra-bold': '1000',
+      },
       fontFamily: {
         body: ['Inter', 'sans-serif'],
         headline: ['Inter', 'sans-serif'],
