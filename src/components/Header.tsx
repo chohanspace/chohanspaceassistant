@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Rocket, Menu, Wrench } from 'lucide-react';
+import { Rocket, Menu, Wrench, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
@@ -15,6 +15,7 @@ const navLinks = [
   { href: '/blog', label: 'Blog' },
   { href: '/contact', label: 'Contact' },
   { href: '/tool', label: 'AI Tool', icon: Wrench },
+  { href: '/admin', label: 'Admin', icon: Lock },
 ];
 
 export function Header() {
@@ -38,13 +39,13 @@ export function Header() {
     );
   };
   
-  const AiToolLink = ({ isMobile = false }) => {
-    const isActive = pathname === '/tool';
+  const SpecialLink = ({ href, label, icon: Icon, isMobile = false }: { href: string; label: string; icon: React.ElementType, isMobile?: boolean }) => {
+    const isActive = pathname === href;
     return (
       <Button asChild variant={isActive ? "default" : "outline"} size="sm" onClick={() => isMobile && setSheetOpen(false)}>
-        <Link href="/tool">
-          <Wrench className="mr-2 h-4 w-4" />
-          AI Tool
+        <Link href={href}>
+          <Icon className="mr-2 h-4 w-4" />
+          {label}
         </Link>
       </Button>
     )
@@ -59,10 +60,11 @@ export function Header() {
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">
-          {navLinks.filter(l => l.href !== '/tool').map((link) => (
+          {navLinks.filter(l => !l.icon).map((link) => (
             <NavLink key={link.href} {...link} />
           ))}
-          <AiToolLink />
+          <SpecialLink href="/tool" label="AI Tool" icon={Wrench} />
+          <SpecialLink href="/admin" label="Admin" icon={Lock} />
         </nav>
 
         <div className="md:hidden">
@@ -80,11 +82,12 @@ export function Header() {
                   <span>Chohan Space</span>
                 </Link>
                 <div className="flex flex-col gap-4">
-                    {navLinks.filter(l => l.href !== '/tool').map((link) => (
+                    {navLinks.filter(l => !l.icon).map((link) => (
                       <NavLink key={link.href} {...link} isMobile />
                     ))}
-                    <div className="pt-4">
-                      <AiToolLink isMobile />
+                    <div className="pt-4 space-y-2">
+                      <SpecialLink href="/tool" label="AI Tool" icon={Wrench} isMobile />
+                      <SpecialLink href="/admin" label="Admin" icon={Lock} isMobile />
                     </div>
                 </div>
               </div>
