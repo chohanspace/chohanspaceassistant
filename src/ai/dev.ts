@@ -2,3 +2,4 @@ import { config } from 'dotenv';
 config();
 
 import '@/ai/flows/content-suggestion-tool.ts';
+import '@/ai/flows/mission-idea-generator.ts';
