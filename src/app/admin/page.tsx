@@ -1,5 +1,5 @@
 import { database } from '@/lib/firebase';
-import { ref, get, query, orderByChild } from 'firebase/database';
+import { ref, get, query } from 'firebase/database';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { AdminLogoutButton } from './AdminLogoutButton';
 import { SubmissionList } from './SubmissionList';
@@ -14,14 +14,13 @@ export type Submission = {
 
 async function getSubmissions(): Promise<Submission[]> {
     const submissionsRef = ref(database, 'submissions');
-    const dbQuery = query(submissionsRef); // you can add ordering like orderByChild('timestamp') if you add timestamps
+    const dbQuery = query(submissionsRef);
 
     try {
         const snapshot = await get(dbQuery);
         if (snapshot.exists()) {
             const submissionsData = snapshot.val();
             if (typeof submissionsData === 'object' && submissionsData !== null) {
-              // Firebase returns an object, so we convert it to an array
               return Object.entries(submissionsData).map(([key, value]) => ({
                   id: key,
                   ...(value as Omit<Submission, 'id'>)

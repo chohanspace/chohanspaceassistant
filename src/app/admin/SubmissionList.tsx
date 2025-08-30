@@ -46,53 +46,53 @@ export function SubmissionList({ initialSubmissions }: { initialSubmissions: Sub
 
   if (submissions.length === 0) {
     return (
-        <div className="text-center py-12 text-muted-foreground">
-            <p>When users submit the contact form, their messages will appear here.</p>
-        </div>
+      <div className="text-center py-12 text-muted-foreground">
+        <p>When users submit the contact form, their messages will appear here.</p>
+      </div>
     );
   }
 
   return (
     <div className="space-y-6">
-        {submissions.map((submission, index) => (
-            <div key={submission.id}>
-                <div className="flex justify-between items-start">
-                    <div>
-                        <p className="font-semibold">{submission.name}</p>
-                        <a href={`mailto:${submission.email}`} className="text-sm text-primary hover:underline">
-                            {submission.email}
-                        </a>
-                    </div>
-                     <AlertDialog>
-                        <AlertDialogTrigger asChild>
-                            <Button variant="destructive" size="icon" disabled={isDeleting === submission.id}>
-                                {isDeleting === submission.id ? (
-                                    <Loader2 className="animate-spin" />
-                                ) : (
-                                    <Trash2 />
-                                )}
-                            </Button>
-                        </AlertDialogTrigger>
-                        <AlertDialogContent>
-                            <AlertDialogHeader>
-                            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
-                            <AlertDialogDescription>
-                                This action cannot be undone. This will permanently delete this message.
-                            </Description>
-                            </AlertDialogHeader>
-                            <AlertDialogFooter>
-                            <AlertDialogCancel>Cancel</AlertDialogCancel>
-                            <AlertDialogAction onClick={() => handleDelete(submission.id)}>
-                                Continue
-                            </AlertDialogAction>
-                            </AlertDialogFooter>
-                        </AlertDialogContent>
-                    </AlertDialog>
-                </div>
-                <p className="mt-4 text-muted-foreground">{submission.message}</p>
-                {index < submissions.length - 1 && <Separator className="mt-6" />}
+      {submissions.map((submission, index) => (
+        <div key={submission.id}>
+          <div className="flex justify-between items-start">
+            <div>
+              <p className="font-semibold">{submission.name}</p>
+              <a href={`mailto:${submission.email}`} className="text-sm text-primary hover:underline">
+                {submission.email}
+              </a>
             </div>
-        ))}
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button variant="destructive" size="icon" disabled={isDeleting === submission.id}>
+                  {isDeleting === submission.id ? (
+                    <Loader2 className="animate-spin" />
+                  ) : (
+                    <Trash2 />
+                  )}
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    This action cannot be undone. This will permanently delete this message.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction onClick={() => handleDelete(submission.id)}>
+                    Continue
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          </div>
+          <p className="mt-4 text-muted-foreground">{submission.message}</p>
+          {index < submissions.length - 1 && <Separator className="mt-6" />}
+        </div>
+      ))}
     </div>
   );
 }
