@@ -79,23 +79,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* Featured Projects Section */}
-      <section className="py-16 md:py-24 bg-secondary">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold font-headline">Our AI-Powered Tools</h2>
-            <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">
-              A glimpse into our groundbreaking work shaping the future of space.
-            </p>
-          </div>
-          <div className="text-center">
-            <Button asChild variant="outline">
-              <Link href="/projects">View All AI Projects</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
       
       {/* Chohan Space I/O Section */}
       <section className="py-16 md:py-24 bg-white dark:bg-black">

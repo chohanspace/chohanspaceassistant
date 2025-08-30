@@ -12,25 +12,29 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuSeparator,
+  DropdownMenuLabel,
 } from "@/components/ui/dropdown-menu"
 import { ScrollArea } from './ui/scroll-area';
 
 
 const navLinks = [
   { href: '/', label: 'Home' },
-  { href: '/projects', label: 'Projects' },
-  { href: '/io', label: 'I/O' },
   { href: '/about', label: 'About' },
   { href: '/blog', label: 'Blog' },
   { href: '/contact', label: 'Contact' },
 ];
 
-const aiFeatures = [
+const aiTools = [
     { href: '/tool/content-suggester', label: 'Content Suggester' },
     { href: '/tool/mission-generator', label: 'Mission Idea Generator' },
     { href: '/tool/technical-manual', label: 'Technical Manual Assistant' },
     { href: '/tool/crisis-communicator', label: 'Crisis Communicator' },
 ];
+
+const ioTools = [
+    { href: '/io', label: 'Story Writer' },
+]
 
 export function Header() {
   const pathname = usePathname();
@@ -64,6 +68,9 @@ export function Header() {
       </Button>
     )
   }
+  
+  const allTools = [...aiTools, ...ioTools];
+  const isAiToolsActive = pathname.startsWith('/tool') || pathname.startsWith('/io');
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -74,26 +81,34 @@ export function Header() {
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">
-          {navLinks.map((link) => (
-            <NavLink key={link.href} {...link} />
-          ))}
-
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="sm" className={cn(pathname.startsWith('/tool') && 'text-primary')}>
-                AIs <ChevronDown className="ml-1 h-4 w-4" />
+              <Button variant="ghost" size="sm" className={cn('text-sm', isAiToolsActive ? 'text-primary font-semibold' : 'text-muted-foreground')}>
+                AI Tools <ChevronDown className="ml-1 h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent>
-                <ScrollArea className="h-auto max-h-64 w-48">
-                {aiFeatures.map((feature) => (
-                    <DropdownMenuItem key={feature.href} asChild>
-                        <Link href={feature.href}>{feature.label}</Link>
-                    </DropdownMenuItem>
-                ))}
+                <ScrollArea className="h-auto max-h-72 w-56">
+                    <DropdownMenuLabel>Standard Tools</DropdownMenuLabel>
+                    {aiTools.map((feature) => (
+                        <DropdownMenuItem key={feature.href} asChild>
+                            <Link href={feature.href}>{feature.label}</Link>
+                        </DropdownMenuItem>
+                    ))}
+                     <DropdownMenuSeparator />
+                    <DropdownMenuLabel>I/O Optimized</DropdownMenuLabel>
+                     {ioTools.map((feature) => (
+                        <DropdownMenuItem key={feature.href} asChild>
+                            <Link href={feature.href}>{feature.label}</Link>
+                        </DropdownMenuItem>
+                    ))}
                 </ScrollArea>
             </DropdownMenuContent>
           </DropdownMenu>
+
+          {navLinks.map((link) => (
+            <NavLink key={link.href} {...link} />
+          ))}
 
           <SpecialLink href="/admin" label="Admin" icon={Lock} />
         </nav>
@@ -123,7 +138,7 @@ export function Header() {
                       <p className="text-sm font-semibold text-muted-foreground mb-2">AI Tools</p>
                       <ScrollArea className="flex-grow h-48">
                         <div className="flex flex-col gap-1 pr-4">
-                            {aiFeatures.map(link => <NavLink key={link.href} {...link} isMobile />)}
+                            {allTools.map(link => <NavLink key={link.href} {...link} isMobile />)}
                         </div>
                       </ScrollArea>
                     </div>
