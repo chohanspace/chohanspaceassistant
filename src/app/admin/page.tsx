@@ -2,7 +2,8 @@ import { promises as fs } from 'fs';
 import path from 'path';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { AdminLogin } from './AdminLogin';
+import { AdminLogoutButton } from './AdminLogoutButton';
+
 
 type Submission = {
     name: string;
@@ -21,20 +22,17 @@ async function getSubmissions(): Promise<Submission[]> {
     }
 }
 
-export default async function AdminPage({ searchParams }: { searchParams: { key: string } }) {
-    const accessKey = searchParams.key;
-
-    if (accessKey !== process.env.ACCESS_KEY) {
-        return <AdminLogin />;
-    }
-
+export default async function AdminPage() {
     const submissions = await getSubmissions();
 
     return (
         <div className="container mx-auto px-4 py-12 animate-fadeIn">
-            <div className="text-center mb-12">
-                <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4">Admin Dashboard</h1>
-                <p className="text-lg text-muted-foreground">Contact Form Submissions</p>
+             <div className="flex justify-between items-center mb-12">
+                <div className="text-left">
+                    <h1 className="text-4xl md:text-5xl font-bold font-headline mb-2">Admin Dashboard</h1>
+                    <p className="text-lg text-muted-foreground">Contact Form Submissions</p>
+                </div>
+                <AdminLogoutButton />
             </div>
             <Card>
                 <CardHeader>
