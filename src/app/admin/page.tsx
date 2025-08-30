@@ -1,9 +1,13 @@
 import { database } from '@/lib/firebase';
 import { ref, get, query } from 'firebase/database';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { AdminLogoutButton } from './AdminLogoutButton';
 import { SubmissionList } from './SubmissionList';
-
+import Link from 'next/link';
+import { PlusCircle } from 'lucide-react';
+import type { BlogPost } from '@/lib/data';
+import BlogManagementList from './BlogManagementList';
 
 export type Submission = {
     name: string;
@@ -20,44 +24,94 @@ async function getSubmissions(): Promise<Submission[]> {
         const snapshot = await get(dbQuery);
         if (snapshot.exists()) {
             const submissionsData = snapshot.val();
-            // Firebase returns null if there are no submissions, handle this case
             if (typeof submissionsData === 'object' && submissionsData !== null) {
               return Object.entries(submissionsData).map(([key, value]) => ({
                   id: key,
                   ...(value as Omit<Submission, 'id'>)
-              })).reverse(); // Show newest first
+              })).reverse();
             }
         }
         return [];
     } catch (error) {
         console.error("Error fetching submissions from Firebase:", error);
-        return []; // Return empty array on error
+        return [];
     }
 }
 
+async function getBlogPosts(): Promise<BlogPost[]> {
+    const postsRef = ref(database, 'blogPosts');
+    const dbQuery = query(postsRef);
+
+    try {
+        const snapshot = await get(dbQuery);
+        if (snapshot.exists()) {
+            const postsData = snapshot.val();
+             if (typeof postsData === 'object' && postsData !== null) {
+              return Object.entries(postsData).map(([key, value]) => ({
+                  ...(value as BlogPost),
+                  id: key,
+              })).reverse();
+            }
+        }
+        return [];
+    } catch (error) {
+        console.error("Error fetching blog posts from Firebase:", error);
+        return [];
+    }
+}
+
+
 export default async function AdminPage() {
     const submissions = await getSubmissions();
+    const posts = await getBlogPosts();
 
     return (
         <div className="container mx-auto px-4 py-12 animate-fadeIn">
              <div className="flex justify-between items-center mb-12">
                 <div className="text-left">
                     <h1 className="text-4xl md:text-5xl font-bold font-headline mb-2">Admin Dashboard</h1>
-                    <p className="text-lg text-muted-foreground">Contact Form Submissions</p>
+                    <p className="text-lg text-muted-foreground">Manage your site content</p>
                 </div>
                 <AdminLogoutButton />
             </div>
-            <Card>
-                <CardHeader>
-                    <CardTitle>Submissions</CardTitle>
-                    <CardDescription>
-                        {submissions.length > 0 ? `Showing ${submissions.length} message(s).` : 'No submissions yet.'}
-                    </CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <SubmissionList initialSubmissions={submissions} />
-                </CardContent>
-            </Card>
+
+            <div className="grid gap-12">
+                <section>
+                    <div className="flex justify-between items-center mb-6">
+                        <h2 className="text-2xl font-bold">Blog Posts</h2>
+                        <Button asChild>
+                            <Link href="/admin/add-blog">
+                                <PlusCircle className="mr-2 h-4 w-4" /> Add New Post
+                            </Link>
+                        </Button>
+                    </div>
+                     <Card>
+                        <CardHeader>
+                            <CardTitle>Manage Blog Posts</CardTitle>
+                            <CardDescription>
+                                {posts.length > 0 ? `Showing ${posts.length} post(s).` : 'No blog posts yet.'}
+                            </CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                           <BlogManagementList initialPosts={posts} />
+                        </CardContent>
+                    </Card>
+                </section>
+                <section>
+                    <h2 className="text-2xl font-bold mb-6">Contact Form Submissions</h2>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Submissions</CardTitle>
+                            <CardDescription>
+                                {submissions.length > 0 ? `Showing ${submissions.length} message(s).` : 'No submissions yet.'}
+                            </CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <SubmissionList initialSubmissions={submissions} />
+                        </CardContent>
+                    </Card>
+                </section>
+            </div>
         </div>
     );
 }

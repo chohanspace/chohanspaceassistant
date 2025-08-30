@@ -1,4 +1,6 @@
-import { blogPosts } from '@/lib/data';
+import type { BlogPost } from '@/lib/data';
+import { database } from '@/lib/firebase';
+import { ref, get, query, orderByChild, equalTo, limitToFirst } from 'firebase/database';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { Badge } from '@/components/ui/badge';
@@ -11,15 +13,31 @@ type BlogPostPageProps = {
   };
 };
 
-export async function generateStaticParams() {
-  return blogPosts.map((post) => ({
-    slug: post.slug,
-  }));
+async function getPost(slug: string): Promise<BlogPost | null> {
+    const postsRef = ref(database, 'blogPosts');
+    const q = query(postsRef, orderByChild('slug'), equalTo(slug), limitToFirst(1));
+    
+    try {
+        const snapshot = await get(q);
+        if (snapshot.exists()) {
+            const postsData = snapshot.val();
+            const key = Object.keys(postsData)[0];
+            return {
+                id: key,
+                ...postsData[key]
+            };
+        }
+        return null;
+    } catch (error) {
+        console.error("Error fetching single post:", error);
+        return null;
+    }
 }
 
-export default function BlogPostPage({ params }: BlogPostPageProps) {
+
+export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = params;
-  const post = blogPosts.find((p) => p.slug === slug);
+  const post = await getPost(slug);
 
   if (!post) {
     notFound();
@@ -46,9 +64,15 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
         </div>
       </header>
 
-      <div className="prose dark:prose-invert prose-lg max-w-none text-foreground/90">
-        <p>{post.content}</p>
+      <div className="prose dark:prose-invert prose-lg max-w-none text-foreground/90 whitespace-pre-wrap">
+        {post.content}
       </div>
     </article>
   );
 }
+
+// This function can be used if you want to pre-build popular pages, but it's optional for a fully dynamic site.
+// export async function generateStaticParams() {
+//   // You could fetch a few of the most popular slugs here to pre-render them at build time.
+//   return [];
+// }
