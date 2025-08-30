@@ -5,7 +5,6 @@ import { generateMissionIdea as generateMissionIdeaFlow, type MissionIdeaInput }
 import { answerTechnicalQuestion as answerTechnicalQuestionFlow, type TechnicalQuestionInput } from '@/ai/flows/technical-manual-assistant';
 import { generateCrisisComm as generateCrisisCommFlow, type CrisisCommInput } from '@/ai/flows/crisis-communicator';
 import { generateStory as generateStoryFlow, type StoryInput } from '@/ai/flows/story-writer-flow';
-import { answerAboutUs as answerAboutUsFlow, type AboutUsInput } from '@/ai/flows/about-us-ai';
 import { generateCaseStudy as generateCaseStudyFlow, type CaseStudyInput } from '@/ai/flows/case-study-generator';
 import { predictLaunchSuccess as predictLaunchSuccessFlow, type LaunchSuccessInput } from '@/ai/flows/launch-success-predictor';
 import { z } from 'zod';
@@ -115,27 +114,6 @@ export async function generateStory(input: StoryInput) {
         return result;
     } catch (error) {
         console.error("Error generating story:", error);
-        return null;
-    }
-}
-
-const aboutUsInputSchema = z.object({
-    question: z.string().min(1),
-});
-
-export async function answerAboutUs(input: AboutUsInput) {
-    const parsedInput = aboutUsInputSchema.safeParse(input);
-
-    if (!parsedInput.success) {
-        console.error("Invalid input for about us AI", parsedInput.error);
-        return null;
-    }
-
-    try {
-        const result = await answerAboutUsFlow(parsedInput.data);
-        return result;
-    } catch (error) {
-        console.error("Error answering about us question:", error);
         return null;
     }
 }

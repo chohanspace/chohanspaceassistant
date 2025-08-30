@@ -76,7 +76,7 @@ export function Header() {
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2 font-bold font-headline text-lg">
           <Code className="h-6 w-6 text-primary" />
-          <span>StellarDevs</span>
+          <span>Chohan Space</span>
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">
@@ -130,7 +130,7 @@ export function Header() {
                     <SheetTitle>
                         <Link href="/" className="flex items-center gap-2 font-bold font-headline text-lg" onClick={() => setSheetOpen(false)}>
                             <Code className="h-6 w-6 text-primary" />
-                            <span>StellarDevs</span>
+                            <span>Chohan Space</span>
                         </Link>
                     </SheetTitle>
                 </SheetHeader>

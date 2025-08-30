@@ -7,7 +7,7 @@ export function Footer() {
     <footer className="bg-secondary border-t">
       <div className="container mx-auto flex flex-col items-center justify-between gap-4 px-4 py-8 sm:flex-row">
         <p className="text-sm text-muted-foreground">
-          &copy; {new Date().getFullYear()} StellarDevs. All rights reserved.
+          &copy; {new Date().getFullYear()} Chohan Space. All rights reserved.
         </p>
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="icon" asChild>

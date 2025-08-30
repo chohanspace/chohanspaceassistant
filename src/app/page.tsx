@@ -2,7 +2,6 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowRight, Code, PenTool, Cloud, Lightbulb, BookOpen, FileText } from 'lucide-react';
 import Link from 'next/link';
-import { AboutUsAI } from '@/components/AboutUsAI';
 
 const aiFeatures = [
     { 
@@ -36,26 +35,13 @@ export default function Home() {
             Building Exceptional Digital Experiences
           </h1>
           <p className="text-lg md:text-xl max-w-3xl mx-auto text-muted-foreground mb-8">
-            StellarDevs crafts intelligent, high-performance websites and applications that drive results.
+            Chohan Space crafts intelligent, high-performance websites and applications that drive results.
           </p>
           <Button asChild size="lg">
             <Link href="/projects">
               Explore Our AI Tools <ArrowRight className="ml-2" />
             </Link>
           </Button>
-        </div>
-      </section>
-
-      {/* About Us AI Section */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold font-headline">Need a Quick Intro?</h2>
-            <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">
-              Ask our AI assistant to get a quick overview of what we do at StellarDevs.
-            </p>
-          </div>
-          <AboutUsAI />
         </div>
       </section>
       
@@ -142,11 +128,11 @@ export default function Home() {
         </div>
       </section>
       
-      {/* Chohan Space I/O Section is now StellarDevs I/O */}
+      {/* Chohan Space I/O Section */}
       <section className="py-16 md:py-24 bg-white dark:bg-black">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-4xl md:text-6xl font-extrabold mb-4 bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 text-transparent bg-clip-text">
-            StellarDevs I/O
+            Chohan Space I/O
           </h2>
           <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-8">
             Experience our next-generation I/O optimized AI tools, designed for high-throughput data processing and creative generation.
