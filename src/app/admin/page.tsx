@@ -3,19 +3,27 @@ import path from 'path';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { AdminLogoutButton } from './AdminLogoutButton';
+import { SubmissionList } from './SubmissionList';
 
 
-type Submission = {
+export type Submission = {
     name: string;
     email: string;
     message: string;
+    // Adding an identifier to help with deletion
+    id: string; 
 };
 
 async function getSubmissions(): Promise<Submission[]> {
     const submissionsPath = path.join(process.cwd(), 'data', 'submissions.json');
     try {
         const data = await fs.readFile(submissionsPath, 'utf8');
-        return JSON.parse(data);
+        const submissions = JSON.parse(data);
+        // Ensure each submission has a unique ID, for older submissions without one.
+        return submissions.map((sub: Omit<Submission, 'id'>, index: number) => ({
+            ...sub,
+            id: `${Date.now()}-${index}` // A simple way to create a semi-unique ID
+        }));
     } catch (error) {
         console.warn('Could not read submissions file, returning empty array.');
         return [];
@@ -42,28 +50,7 @@ export default async function AdminPage() {
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
-                    {submissions.length > 0 ? (
-                        <div className="space-y-6">
-                            {submissions.map((submission, index) => (
-                                <div key={index}>
-                                    <div className="flex justify-between items-start">
-                                        <div>
-                                            <p className="font-semibold">{submission.name}</p>
-                                            <a href={`mailto:${submission.email}`} className="text-sm text-primary hover:underline">
-                                                {submission.email}
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <p className="mt-4 text-muted-foreground">{submission.message}</p>
-                                    {index < submissions.length - 1 && <Separator className="mt-6" />}
-                                </div>
-                            ))}
-                        </div>
-                    ) : (
-                        <div className="text-center py-12 text-muted-foreground">
-                            <p>When users submit the contact form, their messages will appear here.</p>
-                        </div>
-                    )}
+                    <SubmissionList initialSubmissions={submissions} />
                 </CardContent>
             </Card>
         </div>

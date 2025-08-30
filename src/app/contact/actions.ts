@@ -11,7 +11,7 @@ const contactFormSchema = z.object({
   message: z.string().min(10, "Message must be at least 10 characters."),
 });
 
-type ContactFormData = z.infer<typeof contactFormSchema>;
+type ContactFormData = z.infer<typeof contactFormSchema> & { id: string };
 
 const submissionsPath = path.join(process.cwd(), 'data', 'submissions.json');
 
@@ -47,10 +47,13 @@ export async function submitContactForm(data: unknown) {
     return { success: false, message: `Invalid form data: ${errorMessages}` };
   }
 
-  const { name, email, message } = parsed.data;
+  const submissionData: ContactFormData = {
+    ...parsed.data,
+    id: `sub_${new Date().getTime()}_${Math.random().toString(36).substring(2, 9)}`,
+  };
 
   // Save submission to a local file
-  await saveSubmission(parsed.data);
+  await saveSubmission(submissionData);
 
   // Send email
   const transporter = nodemailer.createTransport({
@@ -64,11 +67,11 @@ export async function submitContactForm(data: unknown) {
   const mailOptions = {
     from: process.env.EMAIL_USER,
     to: process.env.EMAIL_USER,
-    subject: `New Contact Form Submission from ${name}`,
+    subject: `New Contact Form Submission from ${submissionData.name}`,
     text: `You have a new submission from:
-    Name: ${name}
-    Email: ${email}
-    Message: ${message}`,
+    Name: ${submissionData.name}
+    Email: ${submissionData.email}
+    Message: ${submissionData.message}`,
   };
 
   try {
