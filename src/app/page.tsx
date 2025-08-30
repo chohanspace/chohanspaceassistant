@@ -96,6 +96,21 @@ export default function Home() {
           </div>
         </div>
       </section>
+      
+      {/* Chohan Space I/O Section */}
+      <section className="py-16 md:py-24 bg-white dark:bg-black">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-4xl md:text-6xl font-extrabold mb-4 bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 text-transparent bg-clip-text">
+            Chohan Space I/O
+          </h2>
+          <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-8">
+            Experience our next-generation I/O optimized AI tools, designed for high-throughput data processing and creative generation.
+          </p>
+          <Button asChild size="lg">
+            <Link href="/io">Explore I/O Features</Link>
+          </Button>
+        </div>
+      </section>
 
       {/* CTA Section */}
       <section className="py-16 md:py-24 bg-background">

@@ -4,6 +4,7 @@ import { suggestContent, type SuggestContentInput } from '@/ai/flows/content-sug
 import { generateMissionIdea as generateMissionIdeaFlow, type MissionIdeaInput } from '@/ai/flows/mission-idea-generator';
 import { answerTechnicalQuestion as answerTechnicalQuestionFlow, type TechnicalQuestionInput } from '@/ai/flows/technical-manual-assistant';
 import { generateCrisisComm as generateCrisisCommFlow, type CrisisCommInput } from '@/ai/flows/crisis-communicator';
+import { generateStory as generateStoryFlow, type StoryInput } from '@/ai/flows/story-writer-flow';
 import { z } from 'zod';
 
 const suggestionInputSchema = z.object({
@@ -90,6 +91,27 @@ export async function generateCrisisComm(input: CrisisCommInput) {
         return result;
     } catch (error) {
         console.error("Error generating crisis communication:", error);
+        return null;
+    }
+}
+
+const storyInputSchema = z.object({
+    prompt: z.string().min(10),
+});
+
+export async function generateStory(input: StoryInput) {
+    const parsedInput = storyInputSchema.safeParse(input);
+
+    if(!parsedInput.success) {
+        console.error("Invalid input for story generation", parsedInput.error);
+        return null;
+    }
+
+    try {
+        const result = await generateStoryFlow(parsedInput.data);
+        return result;
+    } catch (error) {
+        console.error("Error generating story:", error);
         return null;
     }
 }
