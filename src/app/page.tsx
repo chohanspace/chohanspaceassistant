@@ -39,11 +39,11 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative h-[60vh] md:h-[80vh] flex items-center justify-center text-center text-white overflow-hidden">
         <Image
-          src="https://picsum.photos/1920/1080"
-          alt="Abstract AI background"
+          src="https://picsum.photos/seed/galaxy/1920/1080"
+          alt="A nebula in deep space"
           fill
           className="object-cover -z-10 brightness-50"
-          data-ai-hint="abstract ai"
+          data-ai-hint="galaxy nebula"
           priority
         />
         <div className="container mx-auto px-4">
