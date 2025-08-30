@@ -49,7 +49,7 @@ export function SubmissionList({ initialSubmissions }: { initialSubmissions: Sub
         <div className="text-center py-12 text-muted-foreground">
             <p>When users submit the contact form, their messages will appear here.</p>
         </div>
-    )
+    );
   }
 
   return (
