@@ -12,7 +12,7 @@ import { answerTechnicalQuestion } from "@/app/tool/actions";
 import { Loader2, Wand2, BookCheck } from "lucide-react";
 import { type TechnicalQuestionOutput } from "@/ai/flows/technical-manual-assistant";
 import { Progress } from "./ui/progress";
-import { Badge } from "./ui/badge";
+import { Label } from "./ui/label";
 
 const formSchema = z.object({
     document: z.string().min(100, "Please provide a document of at least 100 characters."),
