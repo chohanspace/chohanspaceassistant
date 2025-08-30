@@ -1,7 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowRight, Satellite, Telescope, Bot, Lightbulb, Rocket, BookOpen, AlertTriangle } from 'lucide-react';
-import Image from 'next/image';
+import { ArrowRight, Code, PenTool, Cloud, Lightbulb, BookOpen, FileText } from 'lucide-react';
 import Link from 'next/link';
 import { AboutUsAI } from '@/components/AboutUsAI';
 
@@ -12,12 +11,6 @@ const aiFeatures = [
         description: "Get help writing project descriptions and finding keywords.",
         icon: <Lightbulb />
     },
-    { 
-        href: '/tool/mission-generator', 
-        label: 'Mission Idea Generator',
-        description: "Brainstorm new space mission concepts from a few keywords.",
-        icon: <Rocket />
-    },
     {
         href: '/tool/technical-manual',
         label: 'Technical Manual Assistant',
@@ -25,11 +18,11 @@ const aiFeatures = [
         icon: <BookOpen />
     },
     {
-        href: '/tool/crisis-communicator',
-        label: 'Crisis Communicator',
-        description: 'Generate public relations statements for mission anomalies.',
-        icon: <AlertTriangle />
-    }
+        href: '/tool/case-study-generator',
+        label: 'Case Study Generator',
+        description: 'Generate professional case studies for your web projects.',
+        icon: <FileText />
+    },
 ];
 
 export default function Home() {
@@ -40,10 +33,10 @@ export default function Home() {
       <section className="relative h-[60vh] md:h-[80vh] flex items-center justify-center text-center text-white overflow-hidden bg-background dark:bg-black">
         <div className="container mx-auto px-4 z-10">
           <h1 className="text-5xl md:text-7xl font-extrabold font-headline mb-4 tracking-tight text-foreground" style={{fontWeight: 1000}}>
-            Pioneering Aerospace with Artificial Intelligence
+            Building Exceptional Digital Experiences
           </h1>
           <p className="text-lg md:text-xl max-w-3xl mx-auto text-muted-foreground mb-8">
-            Chohan Space builds intelligent systems that push the boundaries of exploration.
+            StellarDevs crafts intelligent, high-performance websites and applications that drive results.
           </p>
           <Button asChild size="lg">
             <Link href="/projects">
@@ -59,7 +52,7 @@ export default function Home() {
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold font-headline">Need a Quick Intro?</h2>
             <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">
-              Ask our AI assistant to get a quick overview of what we do at Chohan Space.
+              Ask our AI assistant to get a quick overview of what we do at StellarDevs.
             </p>
           </div>
           <AboutUsAI />
@@ -72,41 +65,41 @@ export default function Home() {
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold font-headline">What We Do</h2>
             <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">
-              From deep space probes to next-generation satellite networks, we build the future.
+              From sleek marketing sites to complex web applications, we build solutions for the modern web.
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
             <Card className="text-center">
               <CardHeader>
                 <div className="mx-auto bg-primary text-primary-foreground rounded-full h-16 w-16 flex items-center justify-center mb-4">
-                  <Satellite size={32} />
+                  <Code size={32} />
                 </div>
-                <CardTitle>Aerospace Engineering</CardTitle>
+                <CardTitle>Web Development</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-muted-foreground">Designing and building robust spacecraft and systems for any mission profile.</p>
+                <p className="text-muted-foreground">Crafting robust, scalable, and secure web applications tailored to your needs.</p>
               </CardContent>
             </Card>
             <Card className="text-center">
               <CardHeader>
                 <div className="mx-auto bg-primary text-primary-foreground rounded-full h-16 w-16 flex items-center justify-center mb-4">
-                  <Telescope size={32} />
+                  <PenTool size={32} />
                 </div>
-                <CardTitle>Mission Operations</CardTitle>
+                <CardTitle>UI/UX Design</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-muted-foreground">Providing end-to-end support for space missions, from launch to data analysis.</p>
+                <p className="text-muted-foreground">Designing intuitive and beautiful user interfaces that captivate your audience.</p>
               </CardContent>
             </Card>
             <Card className="text-center">
               <CardHeader>
                 <div className="mx-auto bg-primary text-primary-foreground rounded-full h-16 w-16 flex items-center justify-center mb-4">
-                  <Bot size={32} />
+                  <Cloud size={32} />
                 </div>
-                <CardTitle>AI &amp; Robotics</CardTitle>
+                <CardTitle>Cloud Solutions</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-muted-foreground">Developing autonomous systems and AI for exploration and on-orbit servicing.</p>
+                <p className="text-muted-foreground">Leveraging cloud infrastructure to deliver reliable and scalable applications.</p>
               </CardContent>
             </Card>
           </div>
@@ -117,9 +110,9 @@ export default function Home() {
       <section className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
             <div className="text-center mb-12">
-                <h2 className="text-3xl md:text-4xl font-bold font-headline">Our AI Projects</h2>
+                <h2 className="text-3xl md:text-4xl font-bold font-headline">Our AI-Powered Tools</h2>
                 <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">
-                Explore our suite of intelligent tools designed to accelerate innovation in the aerospace industry.
+                Explore our suite of intelligent tools designed to accelerate your web development workflow.
                 </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -149,11 +142,11 @@ export default function Home() {
         </div>
       </section>
       
-      {/* Chohan Space I/O Section */}
+      {/* Chohan Space I/O Section is now StellarDevs I/O */}
       <section className="py-16 md:py-24 bg-white dark:bg-black">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-4xl md:text-6xl font-extrabold mb-4 bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 text-transparent bg-clip-text">
-            Chohan Space I/O
+            StellarDevs I/O
           </h2>
           <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-8">
             Experience our next-generation I/O optimized AI tools, designed for high-throughput data processing and creative generation.
@@ -167,9 +160,9 @@ export default function Home() {
       {/* CTA Section */}
       <section className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold font-headline">Have a Vision?</h2>
+          <h2 className="text-3xl md:text-4xl font-bold font-headline">Have a Project?</h2>
           <p className="text-muted-foreground mt-2 max-w-2xl mx-auto mb-8">
-            Let's collaborate to bring your next-generation space project to life.
+            Let's collaborate to bring your next digital product to life.
           </p>
           <Button asChild size="lg">
             <Link href="/contact">

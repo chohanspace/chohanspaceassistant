@@ -15,10 +15,10 @@ import { Loader2, Wand2, Info } from 'lucide-react';
 import type { AboutUsOutput } from '@/ai/flows/about-us-ai';
 
 const questions = [
-  'What is Chohan Space?',
-  'What are the main services of Chohan Space?',
-  'What are some of the AI tools Chohan Space provides?',
-  'What is Chohan Space I/O?',
+  'What is StellarDevs?',
+  'What are the main services of StellarDevs?',
+  'What are some of the AI tools StellarDevs provides?',
+  'What is StellarDevs I/O?',
 ];
 
 export function AboutUsAI() {

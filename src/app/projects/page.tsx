@@ -1,5 +1,5 @@
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Lightbulb, Rocket, BookOpen, AlertTriangle } from "lucide-react";
+import { Lightbulb, BookOpen, FileText } from "lucide-react";
 import Link from "next/link";
 
 const aiFeatures = [
@@ -9,12 +9,6 @@ const aiFeatures = [
         description: "Get help writing project descriptions and finding keywords.",
         icon: <Lightbulb />
     },
-    { 
-        href: '/tool/mission-generator', 
-        label: 'Mission Idea Generator',
-        description: "Brainstorm new space mission concepts from a few keywords.",
-        icon: <Rocket />
-    },
     {
         href: '/tool/technical-manual',
         label: 'Technical Manual Assistant',
@@ -22,10 +16,10 @@ const aiFeatures = [
         icon: <BookOpen />
     },
     {
-        href: '/tool/crisis-communicator',
-        label: 'Crisis Communicator',
-        description: 'Generate public relations statements for mission anomalies.',
-        icon: <AlertTriangle />
+        href: '/tool/case-study-generator',
+        label: 'Case Study Generator',
+        description: 'Generate professional case studies for your web projects.',
+        icon: <FileText />
     }
 ];
 
@@ -33,9 +27,9 @@ export default function ProjectsPage() {
   return (
     <div className="container mx-auto px-4 py-12 animate-fadeIn">
       <div className="text-center mb-12">
-        <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4">Our AI Projects</h1>
+        <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4">Our AI-Powered Tools</h1>
         <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-          From Earth's orbit to the outer reaches of the solar system, our work defines the next frontier.
+          Explore our suite of intelligent tools designed to accelerate your web development workflow.
         </p>
       </div>
 

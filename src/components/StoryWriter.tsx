@@ -40,7 +40,7 @@ export function StoryWriter() {
             if(result){
                 setStory(result);
             } else {
-                setError("Sorry, we couldn't generate a story at this time. Please try again later.");
+                setError("Sorry, we couldn't generate content at this time. Please try again later.");
             }
         } catch (e) {
             setError("An unexpected error occurred. Please check the console for more details.");
@@ -54,7 +54,7 @@ export function StoryWriter() {
         <div>
             <Card>
                 <CardHeader>
-                    <CardTitle>Story Prompt</CardTitle>
+                    <CardTitle>Content Prompt</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <Form {...form}>
@@ -64,10 +64,10 @@ export function StoryWriter() {
                                 name="prompt"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Enter your story idea</FormLabel>
+                                        <FormLabel>Enter your content idea</FormLabel>
                                         <FormControl>
                                             <Textarea
-                                                placeholder="e.g., 'A lone astronaut discovers a mysterious signal on a desolate moon...'"
+                                                placeholder="e.g., 'An engaging blog post intro about the benefits of server-side rendering...'"
                                                 className="min-h-[100px]"
                                                 {...field}
                                             />
@@ -85,7 +85,7 @@ export function StoryWriter() {
                                 ) : (
                                     <>
                                         <Wand2 className="mr-2 h-4 w-4" />
-                                        Generate Story
+                                        Generate Content
                                     </>
                                 )}
                             </Button>
@@ -97,7 +97,7 @@ export function StoryWriter() {
             {isLoading && (
                  <div className="text-center p-8">
                     <Loader2 className="mx-auto h-8 w-8 animate-spin text-primary" />
-                    <p className="mt-2 text-muted-foreground">AI is writing your story...</p>
+                    <p className="mt-2 text-muted-foreground">AI is writing your content...</p>
                  </div>
             )}
             

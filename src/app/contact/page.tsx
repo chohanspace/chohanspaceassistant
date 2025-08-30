@@ -6,7 +6,7 @@ export default function ContactPage() {
       <div className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4">Get In Touch</h1>
         <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-          Have a question, a proposal, or just want to talk about space? We&apos;d love to hear from you.
+          Have a project in mind, a question, or just want to talk tech? We&apos;d love to hear from you.
         </p>
       </div>
       <div className="max-w-2xl mx-auto">

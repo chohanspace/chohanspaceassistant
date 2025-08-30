@@ -7,8 +7,8 @@ import { cn } from '@/lib/utils';
 import { ThemeProvider } from '@/components/ThemeProvider';
 
 export const metadata: Metadata = {
-  title: 'Chohan Space Portfolio',
-  description: 'Explore the universe of projects from Chohan Space.',
+  title: 'StellarDevs | Web Development Agency',
+  description: 'StellarDevs crafts intelligent, high-performance websites and applications that drive results.',
 };
 
 export default function RootLayout({

@@ -32,7 +32,7 @@ const prompt = ai.definePrompt({
   name: 'technicalQuestionPrompt',
   input: {schema: TechnicalQuestionInputSchema},
   output: {schema: TechnicalQuestionOutputSchema},
-  prompt: `You are an AI assistant for Chohan Space engineers. Your task is to answer questions based *exclusively* on the provided technical document.
+  prompt: `You are an AI assistant for StellarDevs engineers. Your task is to answer questions based *exclusively* on the provided technical document.
 Do not use any external knowledge. If the answer cannot be found in the document, you must state that the information is not available in the provided text.
 
 DOCUMENT:

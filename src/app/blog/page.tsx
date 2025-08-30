@@ -16,10 +16,8 @@ async function getBlogPosts(): Promise<BlogPost[]> {
         if (snapshot.exists()) {
             const postsData = snapshot.val();
             if (typeof postsData === 'object' && postsData !== null) {
-              return Object.entries(postsData).map(([key, value]) => ({
-                  ...(value as BlogPost),
-                  id: key,
-              })).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()); // Sort by date descending
+              return Object.values(postsData as Record<string, BlogPost>)
+                .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
             }
         }
         return [];
@@ -36,9 +34,9 @@ export default async function BlogPage() {
   return (
     <div className="container mx-auto px-4 py-12 animate-fadeIn">
       <div className="text-center mb-12">
-        <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4">From the Logbook</h1>
+        <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4">From the Dev Log</h1>
         <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-          Insights, updates, and stories from the front lines of space exploration.
+          Insights, tutorials, and stories from our team of developers.
         </p>
       </div>
 

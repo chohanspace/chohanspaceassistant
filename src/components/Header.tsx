@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Rocket, Menu, Lock, ChevronDown, FileText } from 'lucide-react';
+import { Code, Menu, Lock, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
@@ -27,11 +27,8 @@ const navLinks = [
 
 const aiTools = [
     { href: '/tool/content-suggester', label: 'Content Suggester' },
-    { href: '/tool/mission-generator', label: 'Mission Idea Generator' },
     { href: '/tool/technical-manual', label: 'Technical Manual Assistant' },
-    { href: '/tool/crisis-communicator', label: 'Crisis Communicator' },
     { href: '/tool/case-study-generator', label: 'Case Study Generator' },
-    { href: '/tool/launch-predictor', label: 'Launch Success Predictor' },
 ];
 
 const ioTools = [
@@ -78,8 +75,8 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2 font-bold font-headline text-lg">
-          <Rocket className="h-6 w-6 text-primary" />
-          <span>Chohan Space</span>
+          <Code className="h-6 w-6 text-primary" />
+          <span>StellarDevs</span>
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">
@@ -132,8 +129,8 @@ export function Header() {
                 <SheetHeader>
                     <SheetTitle>
                         <Link href="/" className="flex items-center gap-2 font-bold font-headline text-lg" onClick={() => setSheetOpen(false)}>
-                            <Rocket className="h-6 w-6 text-primary" />
-                            <span>Chohan Space</span>
+                            <Code className="h-6 w-6 text-primary" />
+                            <span>StellarDevs</span>
                         </Link>
                     </SheetTitle>
                 </SheetHeader>
