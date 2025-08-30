@@ -16,6 +16,7 @@ import {
   DropdownMenuLabel,
 } from "@/components/ui/dropdown-menu"
 import { ScrollArea } from './ui/scroll-area';
+import { ThemeToggle } from './ThemeToggle';
 
 
 const navLinks = [
@@ -109,11 +110,16 @@ export function Header() {
           {navLinks.map((link) => (
             <NavLink key={link.href} {...link} />
           ))}
+          
+          <div className="flex items-center gap-2">
+            <SpecialLink href="/admin" label="Admin" icon={Lock} />
+            <ThemeToggle />
+          </div>
 
-          <SpecialLink href="/admin" label="Admin" icon={Lock} />
         </nav>
 
-        <div className="md:hidden">
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
           <Sheet open={isSheetOpen} onOpenChange={setSheetOpen}>
             <SheetTrigger asChild>
               <Button variant="outline" size="icon">
