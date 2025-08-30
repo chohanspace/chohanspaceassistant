@@ -20,6 +20,7 @@ async function getSubmissions(): Promise<Submission[]> {
         const snapshot = await get(dbQuery);
         if (snapshot.exists()) {
             const submissionsData = snapshot.val();
+            // Firebase returns null if there are no submissions, handle this case
             if (typeof submissionsData === 'object' && submissionsData !== null) {
               return Object.entries(submissionsData).map(([key, value]) => ({
                   id: key,
@@ -30,7 +31,7 @@ async function getSubmissions(): Promise<Submission[]> {
         return [];
     } catch (error) {
         console.error("Error fetching submissions from Firebase:", error);
-        return [];
+        return []; // Return empty array on error
     }
 }
 
