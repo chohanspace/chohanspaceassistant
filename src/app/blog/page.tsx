@@ -1,7 +1,7 @@
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import type { BlogPost } from '@/lib/data';
 import { database } from '@/lib/firebase';
-import { ref, get, query, orderByChild } from 'firebase/database';
+import { ref, get, query } from 'firebase/database';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -9,7 +9,7 @@ import { ArrowRight } from 'lucide-react';
 
 async function getBlogPosts(): Promise<BlogPost[]> {
     const postsRef = ref(database, 'blogPosts');
-    const dbQuery = query(postsRef, orderByChild('date'));
+    const dbQuery = query(postsRef);
 
     try {
         const snapshot = await get(dbQuery);
@@ -19,7 +19,7 @@ async function getBlogPosts(): Promise<BlogPost[]> {
               return Object.entries(postsData).map(([key, value]) => ({
                   ...(value as BlogPost),
                   id: key,
-              })).reverse(); // Show newest first
+              })).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()); // Sort by date descending
             }
         }
         return [];

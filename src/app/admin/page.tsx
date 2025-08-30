@@ -50,7 +50,7 @@ async function getBlogPosts(): Promise<BlogPost[]> {
               return Object.entries(postsData).map(([key, value]) => ({
                   ...(value as BlogPost),
                   id: key,
-              })).reverse();
+              })).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
             }
         }
         return [];
