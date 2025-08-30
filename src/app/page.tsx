@@ -1,8 +1,35 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowRight, Satellite, Telescope, Bot } from 'lucide-react';
+import { ArrowRight, Satellite, Telescope, Bot, Lightbulb, Rocket, BookOpen, AlertTriangle } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+
+const aiFeatures = [
+    { 
+        href: '/tool/content-suggester', 
+        label: 'Content Suggester',
+        description: "Get help writing project descriptions and finding keywords.",
+        icon: <Lightbulb />
+    },
+    { 
+        href: '/tool/mission-generator', 
+        label: 'Mission Idea Generator',
+        description: "Brainstorm new space mission concepts from a few keywords.",
+        icon: <Rocket />
+    },
+    {
+        href: '/tool/technical-manual',
+        label: 'Technical Manual Assistant',
+        description: 'Ask questions about a technical document and get instant answers.',
+        icon: <BookOpen />
+    },
+    {
+        href: '/tool/crisis-communicator',
+        label: 'Crisis Communicator',
+        description: 'Generate public relations statements for mission anomalies.',
+        icon: <AlertTriangle />
+    }
+];
 
 export default function Home() {
 
@@ -77,6 +104,42 @@ export default function Home() {
               </CardContent>
             </Card>
           </div>
+        </div>
+      </section>
+
+      {/* AI Projects Section */}
+      <section className="py-16 md:py-24">
+        <div className="container mx-auto px-4">
+            <div className="text-center mb-12">
+                <h2 className="text-3xl md:text-4xl font-bold font-headline">Our AI Projects</h2>
+                <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">
+                Explore our suite of intelligent tools designed to accelerate innovation in the aerospace industry.
+                </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {aiFeatures.map((feature) => (
+                    <Link href={feature.href} key={feature.href}>
+                        <Card className="h-full hover:border-primary transition-colors hover:shadow-lg">
+                            <CardHeader className="flex flex-row items-center gap-4">
+                                <div className="bg-primary/10 text-primary p-3 rounded-full">
+                                    {feature.icon}
+                                </div>
+                                <div>
+                                    <CardTitle>{feature.label}</CardTitle>
+                                    <CardDescription>{feature.description}</CardDescription>
+                                </div>
+                            </CardHeader>
+                        </Card>
+                    </Link>
+                ))}
+            </div>
+            <div className="text-center mt-12">
+                <Button asChild>
+                    <Link href="/projects">
+                        View All AI Tools <ArrowRight className="ml-2" />
+                    </Link>
+                </Button>
+            </div>
         </div>
       </section>
       
