@@ -38,7 +38,7 @@ export function ContentSuggestionTool() {
         setError(null);
         
         try {
-            const result = await generateSuggestions(values.projectDescription);
+            const result = await generateSuggestions(values);
             if(result){
                 setSuggestions(result);
             } else {

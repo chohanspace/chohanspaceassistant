@@ -36,7 +36,7 @@ export function MissionIdeaGenerator() {
         setError(null);
         
         try {
-            const result = await generateMissionIdea(values.keywords);
+            const result = await generateMissionIdea(values);
             if(result){
                 setIdea(result);
             } else {

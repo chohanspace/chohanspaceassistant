@@ -4,28 +4,6 @@ import { ArrowRight, Satellite, Telescope, Bot } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
-const aiFeatures = [
-    { 
-        href: '/tool/content-suggester', 
-        label: 'Content Suggester',
-        description: "Get help writing project descriptions and finding keywords.",
-        icon: <Bot />
-    },
-    { 
-        href: '/tool/mission-generator', 
-        label: 'Mission Idea Generator',
-        description: "Brainstorm new space mission concepts from a few keywords.",
-        icon: <Bot />
-    },
-    {
-        href: '/tool/technical-manual',
-        label: 'Technical Manual Assistant',
-        description: 'Ask questions about a technical document and get instant answers.',
-        icon: <Bot />
-    },
-];
-
-
 export default function Home() {
 
   return (
@@ -106,29 +84,12 @@ export default function Home() {
       <section className="py-16 md:py-24 bg-secondary">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold font-headline">Featured AI Tools</h2>
+            <h2 className="text-3xl md:text-4xl font-bold font-headline">Our AI-Powered Tools</h2>
             <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">
               A glimpse into our groundbreaking work shaping the future of space.
             </p>
           </div>
-          <div className="grid md:grid-cols-3 gap-8">
-            {aiFeatures.map((feature) => (
-                <Link href={feature.href} key={feature.href}>
-                    <Card className="h-full hover:border-primary transition-colors hover:shadow-lg">
-                        <CardHeader className="flex flex-row items-center gap-4">
-                            <div className="bg-primary/10 text-primary p-3 rounded-full">
-                                {feature.icon}
-                            </div>
-                            <div>
-                                <CardTitle>{feature.label}</CardTitle>
-                                <CardDescription>{feature.description}</CardDescription>
-                            </div>
-                        </CardHeader>
-                    </Card>
-                </Link>
-            ))}
-          </div>
-          <div className="text-center mt-12">
+          <div className="text-center">
             <Button asChild variant="outline">
               <Link href="/projects">View All AI Projects</Link>
             </Button>

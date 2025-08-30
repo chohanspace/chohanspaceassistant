@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Rocket, Menu, Wrench, Lock, ChevronDown } from 'lucide-react';
+import { Rocket, Menu, Lock, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
@@ -22,7 +22,6 @@ const navLinks = [
   { href: '/about', label: 'About' },
   { href: '/blog', label: 'Blog' },
   { href: '/contact', label: 'Contact' },
-  { href: '/admin', label: 'Admin', icon: Lock },
 ];
 
 const aiFeatures = [
@@ -56,7 +55,7 @@ export function Header() {
   const SpecialLink = ({ href, label, icon: Icon, isMobile = false }: { href: string; label: string; icon: React.ElementType, isMobile?: boolean }) => {
     const isActive = pathname === href;
     return (
-      <Button asChild variant={isActive ? "default" : "outline"} size="sm" onClick={() => isMobile && setSheetOpen(false)}>
+      <Button asChild variant={isActive ? "secondary" : "ghost"} size={isMobile ? "default" : "sm"} className={cn(isMobile && "w-full justify-start")} onClick={() => isMobile && setSheetOpen(false)}>
         <Link href={href}>
           <Icon className="mr-2 h-4 w-4" />
           {label}
@@ -74,18 +73,18 @@ export function Header() {
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">
-          {navLinks.filter(l => !l.icon).map((link) => (
+          {navLinks.map((link) => (
             <NavLink key={link.href} {...link} />
           ))}
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="sm" className={cn(pathname.startsWith('/tool') && 'text-primary border-primary')}>
-                AIs <ChevronDown className="ml-2 h-4 w-4" />
+              <Button variant="ghost" size="sm" className={cn(pathname.startsWith('/tool') && 'text-primary')}>
+                AIs <ChevronDown className="ml-1 h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent>
-                <ScrollArea className="h-[200px] w-48 rounded-md border p-4">
+                <ScrollArea className="h-auto max-h-64 w-48">
                 {aiFeatures.map((feature) => (
                     <DropdownMenuItem key={feature.href} asChild>
                         <Link href={feature.href}>{feature.label}</Link>
@@ -106,26 +105,31 @@ export function Header() {
                 <span className="sr-only">Open navigation menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right">
-              <SheetHeader>
-                <SheetTitle>Navigation</SheetTitle>
-              </SheetHeader>
-              <div className="flex flex-col gap-6 p-6">
-                <Link href="/" className="flex items-center gap-2 font-bold font-headline text-lg" onClick={() => setSheetOpen(false)}>
-                  <Rocket className="h-6 w-6 text-primary" />
-                  <span>Chohan Space</span>
-                </Link>
-                <div className="flex flex-col gap-4">
-                    {navLinks.filter(l => !l.icon).map((link) => (
+            <SheetContent side="right" className="flex flex-col">
+                <SheetHeader>
+                    <SheetTitle>
+                        <Link href="/" className="flex items-center gap-2 font-bold font-headline text-lg" onClick={() => setSheetOpen(false)}>
+                            <Rocket className="h-6 w-6 text-primary" />
+                            <span>Chohan Space</span>
+                        </Link>
+                    </SheetTitle>
+                </SheetHeader>
+                <div className="flex-grow flex flex-col gap-4 p-4">
+                    {navLinks.map((link) => (
                       <NavLink key={link.href} {...link} isMobile />
                     ))}
-                    <div className="pt-4 space-y-2">
-                      <p className="text-sm font-semibold text-muted-foreground">AI Tools</p>
-                      {aiFeatures.map(link => <NavLink key={link.href} {...link} isMobile />)}
-                      <SpecialLink href="/admin" label="Admin" icon={Lock} isMobile />
+                    <div className="pt-4 mt-4 border-t">
+                      <p className="text-sm font-semibold text-muted-foreground mb-2">AI Tools</p>
+                      <ScrollArea className="flex-grow h-48">
+                        <div className="flex flex-col gap-1 pr-4">
+                            {aiFeatures.map(link => <NavLink key={link.href} {...link} isMobile />)}
+                        </div>
+                      </ScrollArea>
                     </div>
                 </div>
-              </div>
+                <div className="p-4 mt-auto">
+                    <SpecialLink href="/admin" label="Admin" icon={Lock} isMobile />
+                </div>
             </SheetContent>
           </Sheet>
         </div>

@@ -1,23 +1,25 @@
 'use server';
 
-import { suggestContent } from '@/ai/flows/content-suggestion-tool';
-import { generateMissionIdea as generateMissionIdeaFlow } from '@/ai/flows/mission-idea-generator';
-import { answerTechnicalQuestion as answerTechnicalQuestionFlow } from '@/ai/flows/technical-manual-assistant';
-import { generateCrisisComm as generateCrisisCommFlow } from '@/ai/flows/crisis-communicator';
+import { suggestContent, type SuggestContentInput } from '@/ai/flows/content-suggestion-tool';
+import { generateMissionIdea as generateMissionIdeaFlow, type MissionIdeaInput } from '@/ai/flows/mission-idea-generator';
+import { answerTechnicalQuestion as answerTechnicalQuestionFlow, type TechnicalQuestionInput } from '@/ai/flows/technical-manual-assistant';
+import { generateCrisisComm as generateCrisisCommFlow, type CrisisCommInput } from '@/ai/flows/crisis-communicator';
 import { z } from 'zod';
 
-const suggestionInputSchema = z.string().min(1);
+const suggestionInputSchema = z.object({
+    projectDescription: z.string().min(1),
+});
 
-export async function generateSuggestions(projectDescription: string) {
-    const parsedInput = suggestionInputSchema.safeParse(projectDescription);
+export async function generateSuggestions(input: SuggestContentInput) {
+    const parsedInput = suggestionInputSchema.safeParse(input);
 
     if (!parsedInput.success) {
-        console.error("Invalid input for suggestions");
+        console.error("Invalid input for suggestions", parsedInput.error);
         return null;
     }
 
     try {
-        const suggestions = await suggestContent({ projectDescription: parsedInput.data });
+        const suggestions = await suggestContent(parsedInput.data);
         return suggestions;
     } catch (error) {
         console.error("Error generating suggestions:", error);
@@ -25,18 +27,20 @@ export async function generateSuggestions(projectDescription: string) {
     }
 }
 
-const missionIdeaInputSchema = z.string().min(1);
+const missionIdeaInputSchema = z.object({
+    keywords: z.string().min(1),
+});
 
-export async function generateMissionIdea(keywords: string) {
-    const parsedInput = missionIdeaInputSchema.safeParse(keywords);
+export async function generateMissionIdea(input: MissionIdeaInput) {
+    const parsedInput = missionIdeaInputSchema.safeParse(input);
 
     if(!parsedInput.success) {
-        console.error("Invalid input for mission idea");
+        console.error("Invalid input for mission idea", parsedInput.error);
         return null;
     }
 
     try {
-        const missionIdea = await generateMissionIdeaFlow({ keywords: parsedInput.data });
+        const missionIdea = await generateMissionIdeaFlow(parsedInput.data);
         return missionIdea;
     } catch (error) {
         console.error("Error generating mission idea:", error);
@@ -49,11 +53,11 @@ const technicalQuestionInputSchema = z.object({
   question: z.string().min(5, "Question must be at least 5 characters."),
 });
 
-export async function answerTechnicalQuestion(input: z.infer<typeof technicalQuestionInputSchema>) {
+export async function answerTechnicalQuestion(input: TechnicalQuestionInput) {
     const parsedInput = technicalQuestionInputSchema.safeParse(input);
 
     if(!parsedInput.success) {
-        console.error("Invalid input for technical question");
+        console.error("Invalid input for technical question", parsedInput.error);
         return null;
     }
 
@@ -73,11 +77,11 @@ const crisisCommInputSchema = z.object({
 });
 
 
-export async function generateCrisisComm(input: z.infer<typeof crisisCommInputSchema>) {
+export async function generateCrisisComm(input: CrisisCommInput) {
     const parsedInput = crisisCommInputSchema.safeParse(input);
 
     if(!parsedInput.success) {
-        console.error("Invalid input for crisis communication");
+        console.error("Invalid input for crisis communication", parsedInput.error);
         return null;
     }
 
