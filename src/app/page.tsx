@@ -37,20 +37,12 @@ export default function Home() {
   return (
     <div className="flex flex-col animate-fadeIn">
       {/* Hero Section */}
-      <section className="relative h-[60vh] md:h-[80vh] flex items-center justify-center text-center text-white overflow-hidden">
-        <Image
-          src="https://picsum.photos/seed/galaxy/1920/1080"
-          alt="A nebula in deep space"
-          fill
-          className="object-cover -z-10 brightness-50"
-          data-ai-hint="galaxy nebula"
-          priority
-        />
-        <div className="container mx-auto px-4">
-          <h1 className="text-5xl md:text-7xl font-extrabold font-headline mb-4 tracking-tight" style={{fontWeight: 1000}}>
+      <section className="relative h-[60vh] md:h-[80vh] flex items-center justify-center text-center text-white overflow-hidden bg-background dark:bg-black">
+        <div className="container mx-auto px-4 z-10">
+          <h1 className="text-5xl md:text-7xl font-extrabold font-headline mb-4 tracking-tight text-foreground" style={{fontWeight: 1000}}>
             Pioneering Aerospace with Artificial Intelligence
           </h1>
-          <p className="text-lg md:text-xl max-w-3xl mx-auto text-primary-foreground/80 mb-8">
+          <p className="text-lg md:text-xl max-w-3xl mx-auto text-muted-foreground mb-8">
             Chohan Space builds intelligent systems that push the boundaries of exploration.
           </p>
           <Button asChild size="lg">

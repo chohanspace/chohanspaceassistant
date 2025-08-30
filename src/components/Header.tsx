@@ -32,6 +32,7 @@ const aiTools = [
     { href: '/tool/technical-manual', label: 'Technical Manual Assistant' },
     { href: '/tool/crisis-communicator', label: 'Crisis Communicator' },
     { href: '/tool/case-study-generator', label: 'Case Study Generator' },
+    { href: '/tool/launch-predictor', label: 'Launch Success Predictor' },
 ];
 
 const ioTools = [

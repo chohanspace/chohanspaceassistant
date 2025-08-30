@@ -7,6 +7,7 @@ import { generateCrisisComm as generateCrisisCommFlow, type CrisisCommInput } fr
 import { generateStory as generateStoryFlow, type StoryInput } from '@/ai/flows/story-writer-flow';
 import { answerAboutUs as answerAboutUsFlow, type AboutUsInput } from '@/ai/flows/about-us-ai';
 import { generateCaseStudy as generateCaseStudyFlow, type CaseStudyInput } from '@/ai/flows/case-study-generator';
+import { predictLaunchSuccess as predictLaunchSuccessFlow, type LaunchSuccessInput } from '@/ai/flows/launch-success-predictor';
 import { z } from 'zod';
 
 const suggestionInputSchema = z.object({
@@ -159,6 +160,29 @@ export async function generateCaseStudy(input: CaseStudyInput) {
         return result;
     } catch (error) {
         console.error("Error generating case study:", error);
+        return null;
+    }
+}
+
+const launchSuccessInputSchema = z.object({
+    weather: z.enum(['Clear', 'Light Clouds', 'Heavy Clouds', 'Rain', 'Thunderstorms']),
+    rocketType: z.enum(['Falcon 9', 'Atlas V', 'Astra', 'Electron', 'New Glenn']),
+    payloadWeight: z.number().min(100).max(50000),
+});
+
+export async function predictLaunchSuccess(input: LaunchSuccessInput) {
+    const parsedInput = launchSuccessInputSchema.safeParse(input);
+
+    if (!parsedInput.success) {
+        console.error("Invalid input for launch success prediction", parsedInput.error);
+        return null;
+    }
+
+    try {
+        const result = await predictLaunchSuccessFlow(parsedInput.data);
+        return result;
+    } catch (error) {
+        console.error("Error predicting launch success:", error);
         return null;
     }
 }
