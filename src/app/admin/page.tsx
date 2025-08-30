@@ -1,7 +1,6 @@
-import { promises as fs } from 'fs';
-import path from 'path';
+import { database } from '@/lib/firebase';
+import { ref, get, query, orderByChild } from 'firebase/database';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { AdminLogoutButton } from './AdminLogoutButton';
 import { SubmissionList } from './SubmissionList';
 
@@ -10,22 +9,26 @@ export type Submission = {
     name: string;
     email: string;
     message: string;
-    // Adding an identifier to help with deletion
-    id: string; 
+    id: string; // The key from Firebase
 };
 
 async function getSubmissions(): Promise<Submission[]> {
-    const submissionsPath = path.join(process.cwd(), 'data', 'submissions.json');
+    const submissionsRef = ref(database, 'submissions');
+    const dbQuery = query(submissionsRef); // you can add ordering like orderByChild('timestamp') if you add timestamps
+
     try {
-        const data = await fs.readFile(submissionsPath, 'utf8');
-        const submissions = JSON.parse(data);
-        // Ensure each submission has a unique ID, for older submissions without one.
-        return submissions.map((sub: Omit<Submission, 'id'>, index: number) => ({
-            ...sub,
-            id: `${Date.now()}-${index}` // A simple way to create a semi-unique ID
-        }));
+        const snapshot = await get(dbQuery);
+        if (snapshot.exists()) {
+            const submissionsData = snapshot.val();
+            // Firebase returns an object, so we convert it to an array
+            return Object.entries(submissionsData).map(([key, value]) => ({
+                id: key,
+                ...(value as Omit<Submission, 'id'>)
+            })).reverse(); // Show newest first
+        }
+        return [];
     } catch (error) {
-        console.warn('Could not read submissions file, returning empty array.');
+        console.error("Error fetching submissions from Firebase:", error);
         return [];
     }
 }
