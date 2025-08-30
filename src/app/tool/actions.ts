@@ -6,6 +6,7 @@ import { answerTechnicalQuestion as answerTechnicalQuestionFlow, type TechnicalQ
 import { generateCrisisComm as generateCrisisCommFlow, type CrisisCommInput } from '@/ai/flows/crisis-communicator';
 import { generateStory as generateStoryFlow, type StoryInput } from '@/ai/flows/story-writer-flow';
 import { answerAboutUs as answerAboutUsFlow, type AboutUsInput } from '@/ai/flows/about-us-ai';
+import { generateCaseStudy as generateCaseStudyFlow, type CaseStudyInput } from '@/ai/flows/case-study-generator';
 import { z } from 'zod';
 
 const suggestionInputSchema = z.object({
@@ -134,6 +135,30 @@ export async function answerAboutUs(input: AboutUsInput) {
         return result;
     } catch (error) {
         console.error("Error answering about us question:", error);
+        return null;
+    }
+}
+
+const caseStudyInputSchema = z.object({
+    projectName: z.string().min(3),
+    projectGoals: z.string().min(10),
+    technologiesUsed: z.string().min(3),
+    outcome: z.string().min(10),
+});
+
+export async function generateCaseStudy(input: CaseStudyInput) {
+    const parsedInput = caseStudyInputSchema.safeParse(input);
+
+    if(!parsedInput.success) {
+        console.error("Invalid input for case study generation", parsedInput.error);
+        return null;
+    }
+
+    try {
+        const result = await generateCaseStudyFlow(parsedInput.data);
+        return result;
+    } catch (error) {
+        console.error("Error generating case study:", error);
         return null;
     }
 }

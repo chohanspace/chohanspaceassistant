@@ -6,4 +6,5 @@ import '@/ai/flows/mission-idea-generator.ts';
 import '@/ai/flows/technical-manual-assistant.ts';
 import '@/ai/flows/crisis-communicator.ts';
 import '@/ai/flows/story-writer-flow.ts';
-import '@/ai/flows/about-us-ai.ts';
+import '@/aiflows/about-us-ai.ts';
+import '@/ai/flows/case-study-generator.ts';

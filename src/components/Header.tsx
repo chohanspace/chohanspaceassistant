@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Rocket, Menu, Lock, ChevronDown } from 'lucide-react';
+import { Rocket, Menu, Lock, ChevronDown, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
@@ -31,6 +31,7 @@ const aiTools = [
     { href: '/tool/mission-generator', label: 'Mission Idea Generator' },
     { href: '/tool/technical-manual', label: 'Technical Manual Assistant' },
     { href: '/tool/crisis-communicator', label: 'Crisis Communicator' },
+    { href: '/tool/case-study-generator', label: 'Case Study Generator' },
 ];
 
 const ioTools = [
