@@ -3,6 +3,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { ArrowRight, Satellite, Telescope, Bot, Lightbulb, Rocket, BookOpen, AlertTriangle } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { AboutUsAI } from '@/components/AboutUsAI';
 
 const aiFeatures = [
     { 
@@ -59,9 +60,22 @@ export default function Home() {
           </Button>
         </div>
       </section>
+
+      {/* About Us AI Section */}
+      <section className="py-16 md:py-24 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold font-headline">Need a Quick Intro?</h2>
+            <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">
+              Ask our AI assistant to get a quick overview of what we do at Chohan Space.
+            </p>
+          </div>
+          <AboutUsAI />
+        </div>
+      </section>
       
       {/* Services Section */}
-      <section className="py-16 md:py-24 bg-background">
+      <section className="py-16 md:py-24">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold font-headline">What We Do</h2>
@@ -108,7 +122,7 @@ export default function Home() {
       </section>
 
       {/* AI Projects Section */}
-      <section className="py-16 md:py-24">
+      <section className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
             <div className="text-center mb-12">
                 <h2 className="text-3xl md:text-4xl font-bold font-headline">Our AI Projects</h2>
