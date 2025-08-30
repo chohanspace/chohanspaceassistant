@@ -20,11 +20,13 @@ async function getSubmissions(): Promise<Submission[]> {
         const snapshot = await get(dbQuery);
         if (snapshot.exists()) {
             const submissionsData = snapshot.val();
-            // Firebase returns an object, so we convert it to an array
-            return Object.entries(submissionsData).map(([key, value]) => ({
-                id: key,
-                ...(value as Omit<Submission, 'id'>)
-            })).reverse(); // Show newest first
+            if (typeof submissionsData === 'object' && submissionsData !== null) {
+              // Firebase returns an object, so we convert it to an array
+              return Object.entries(submissionsData).map(([key, value]) => ({
+                  id: key,
+                  ...(value as Omit<Submission, 'id'>)
+              })).reverse(); // Show newest first
+            }
         }
         return [];
     } catch (error) {

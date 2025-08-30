@@ -1,10 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { Submission } from './page';
+import type { Submission } from './page';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { Trash2, Loader2, ServerCrash } from 'lucide-react';
+import { Trash2, Loader2 } from 'lucide-react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -78,7 +78,7 @@ export function SubmissionList({ initialSubmissions }: { initialSubmissions: Sub
                             <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
                             <AlertDialogDescription>
                                 This action cannot be undone. This will permanently delete this message.
-                            </AlertDialogDescription>
+                            </Description>
                             </AlertDialogHeader>
                             <AlertDialogFooter>
                             <AlertDialogCancel>Cancel</AlertDialogCancel>
