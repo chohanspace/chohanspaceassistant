@@ -1,13 +1,32 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { projects } from '@/lib/data';
 import { ArrowRight, Satellite, Telescope, Bot } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import ProjectCard from '@/components/ProjectCard';
+
+const aiFeatures = [
+    { 
+        href: '/tool/content-suggester', 
+        label: 'Content Suggester',
+        description: "Get help writing project descriptions and finding keywords.",
+        icon: <Bot />
+    },
+    { 
+        href: '/tool/mission-generator', 
+        label: 'Mission Idea Generator',
+        description: "Brainstorm new space mission concepts from a few keywords.",
+        icon: <Bot />
+    },
+    {
+        href: '/tool/technical-manual',
+        label: 'Technical Manual Assistant',
+        description: 'Ask questions about a technical document and get instant answers.',
+        icon: <Bot />
+    },
+];
+
 
 export default function Home() {
-  const featuredProjects = projects.slice(0, 3);
 
   return (
     <div className="flex flex-col animate-fadeIn">
@@ -15,22 +34,22 @@ export default function Home() {
       <section className="relative h-[60vh] md:h-[80vh] flex items-center justify-center text-center text-white overflow-hidden">
         <Image
           src="https://picsum.photos/1920/1080"
-          alt="Cosmic background"
+          alt="Abstract AI background"
           fill
           className="object-cover -z-10 brightness-50"
-          data-ai-hint="galaxy stars"
+          data-ai-hint="abstract ai"
           priority
         />
         <div className="container mx-auto px-4">
-          <h1 className="text-4xl md:text-6xl font-bold font-headline mb-4 tracking-tight">
-            Charting the Future of Space Exploration
+          <h1 className="text-5xl md:text-7xl font-extrabold font-headline mb-4 tracking-tight" style={{fontWeight: 1000}}>
+            Pioneering Aerospace with Artificial Intelligence
           </h1>
           <p className="text-lg md:text-xl max-w-3xl mx-auto text-primary-foreground/80 mb-8">
-            Chohan Space is at the forefront of aerospace innovation, turning ambitious ideas into reality.
+            Chohan Space builds intelligent systems that push the boundaries of exploration.
           </p>
           <Button asChild size="lg">
             <Link href="/projects">
-              Explore Our Projects <ArrowRight className="ml-2" />
+              Explore Our AI Tools <ArrowRight className="ml-2" />
             </Link>
           </Button>
         </div>
@@ -87,19 +106,31 @@ export default function Home() {
       <section className="py-16 md:py-24 bg-secondary">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold font-headline">Featured Projects</h2>
+            <h2 className="text-3xl md:text-4xl font-bold font-headline">Featured AI Tools</h2>
             <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">
               A glimpse into our groundbreaking work shaping the future of space.
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
-            {featuredProjects.map((project) => (
-              <ProjectCard key={project.slug} {...project} />
+            {aiFeatures.map((feature) => (
+                <Link href={feature.href} key={feature.href}>
+                    <Card className="h-full hover:border-primary transition-colors hover:shadow-lg">
+                        <CardHeader className="flex flex-row items-center gap-4">
+                            <div className="bg-primary/10 text-primary p-3 rounded-full">
+                                {feature.icon}
+                            </div>
+                            <div>
+                                <CardTitle>{feature.label}</CardTitle>
+                                <CardDescription>{feature.description}</CardDescription>
+                            </div>
+                        </CardHeader>
+                    </Card>
+                </Link>
             ))}
           </div>
           <div className="text-center mt-12">
             <Button asChild variant="outline">
-              <Link href="/projects">View All Projects</Link>
+              <Link href="/projects">View All AI Projects</Link>
             </Button>
           </div>
         </div>
