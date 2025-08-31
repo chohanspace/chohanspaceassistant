@@ -30,8 +30,7 @@ export default function AdminLoginPage() {
             });
 
             if (res.ok) {
-                router.refresh(); // This will re-run the middleware and server components
-                router.push('/admin');
+                router.refresh();
             } else {
                 toast({
                     title: 'Login Failed',

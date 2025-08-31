@@ -6,6 +6,9 @@ import { SubmissionList } from './SubmissionList';
 import type { BlogPost } from '@/lib/data';
 import BlogManagementList from './BlogManagementList';
 import { AddNewPost } from './AddNewPost';
+import { cookies } from 'next/headers';
+import * as jose from 'jose';
+import AdminLoginPage from './AdminLoginPage';
 
 export type Submission = {
     name: string;
@@ -58,8 +61,32 @@ async function getBlogPosts(): Promise<BlogPost[]> {
     }
 }
 
+async function verifyToken(token: string, secret: string) {
+  try {
+    const secretKey = new TextEncoder().encode(secret);
+    await jose.jwtVerify(token, secretKey);
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
+
+async function isAuthenticated() {
+    const token = cookies().get('auth_token')?.value;
+    const jwtSecret = process.env.JWT_SECRET;
+    if (!jwtSecret || !token) {
+        return false;
+    }
+    return await verifyToken(token, jwtSecret);
+}
 
 export default async function AdminPage() {
+    const isLoggedIn = await isAuthenticated();
+
+    if (!isLoggedIn) {
+        return <AdminLoginPage />;
+    }
+
     const submissions = await getSubmissions();
     const posts = await getBlogPosts();
 

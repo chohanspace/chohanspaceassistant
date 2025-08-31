@@ -10,7 +10,6 @@ export function AdminLogoutButton() {
   const handleLogout = async () => {
     await fetch('/api/logout', { method: 'POST' });
     router.refresh();
-    router.push('/admin/login');
   };
 
   return (

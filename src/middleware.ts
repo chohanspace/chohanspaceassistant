@@ -19,31 +19,24 @@ export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const url = request.nextUrl.clone();
 
-  // Middleware should not run on the login page itself
+  // If user tries to access login page, redirect to /admin, which handles auth state.
   if (pathname === '/admin/login') {
-    return NextResponse.next();
+      url.pathname = '/admin';
+      return NextResponse.redirect(url);
   }
 
-  // Define routes that require authentication
-  const protectedRoutes = ['/admin'];
+  // The /admin page itself will handle showing the login UI or the dashboard,
+  // so the middleware's primary job is to just let the request through.
+  // We can keep the protected routes check if you plan to add other /admin sub-routes
+  // that need protection without the UI logic.
   
+  const protectedRoutes = ['/admin'];
   const isProtectedRoute = protectedRoutes.some(p => pathname.startsWith(p));
 
   if (isProtectedRoute) {
-    const token = request.cookies.get(AUTH_COOKIE_NAME)?.value;
-    const jwtSecret = process.env.JWT_SECRET;
-
-    if (!jwtSecret) {
-      console.error('JWT_SECRET is not set in environment variables. Cannot authenticate user.');
-      url.pathname = '/admin/login';
-      return NextResponse.redirect(url);
-    }
-
-    if (!token || !(await verifyToken(token, jwtSecret))) {
-      // Redirect to login page if token is missing or invalid
-      url.pathname = '/admin/login';
-      return NextResponse.redirect(url);
-    }
+    // We don't need to redirect from the middleware anymore, 
+    // because the /admin page handles both logged-in and logged-out states.
+    // However, we could add logic here for other protected routes if needed.
   }
 
   return NextResponse.next();
