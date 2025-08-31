@@ -1,9 +1,11 @@
+
 'use server';
 
 import { database } from '@/lib/firebase';
-import { ref, remove, set, push } from 'firebase/database';
+import { ref, remove, set, push, update } from 'firebase/database';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
+import type { BlogPost } from '@/lib/data';
 
 export async function deleteSubmission(submissionId: string) {
     if (!submissionId) {
@@ -49,17 +51,26 @@ export async function createBlogPost(prevState: { success: boolean; message: str
     const blogData = parsed.data;
     const slug = slugify(blogData.title);
 
-    const newPostRef = push(ref(database, 'blogPosts'));
-    
-    const newPost = {
+    const postsRef = ref(database, 'blogPosts');
+    const newPostRef = push(postsRef);
+    const newPostKey = newPostRef.key;
+
+    if (!newPostKey) {
+        return { success: false, message: 'Could not generate a unique key for the new post.' };
+    }
+
+    const newPost: Omit<BlogPost, 'id'> = {
         ...blogData,
-        id: newPostRef.key,
         slug,
         date: new Date().toISOString(),
     };
 
     try {
+        // First, set the data without the ID
         await set(newPostRef, newPost);
+        // Then, update the newly created post to include its own key as the ID
+        await update(newPostRef, { id: newPostKey });
+
         revalidatePath('/blog');
         revalidatePath(`/blog/${slug}`);
         revalidatePath('/admin');
@@ -75,12 +86,17 @@ export async function deleteBlogPost(postId: string) {
         return { success: false, message: 'Invalid post ID.' };
     }
     
+    // To delete a post, we need its key. The post object itself should contain its key as 'id'.
+    // However, the Realtime Database structure is a flat list under 'blogPosts'.
+    // The key of the post IS the postId.
     const postRef = ref(database, `blogPosts/${postId}`);
     
     try {
         await remove(postRef);
         revalidatePath('/admin');
         revalidatePath('/blog');
+        // We can't revalidate the specific slug page easily after deletion without fetching the slug first,
+        // but revalidating the list pages is most important.
         return { success: true, message: 'Blog post deleted.' };
     } catch (error) {
         console.error('Failed to delete blog post from Firebase:', error);
