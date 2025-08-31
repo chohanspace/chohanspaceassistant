@@ -24,41 +24,12 @@ const aiFeatures = [
     },
 ];
 
-const AnimatedBackground = () => {
-    // We'll generate a set of particles with random positions, sizes, and animation delays.
-    const particles = Array.from({ length: 50 }).map((_, i) => {
-        const style = {
-            '--size': `${Math.random() * 5 + 2}px`,
-            '--left': `${Math.random() * 100}%`,
-            '--delay': `${Math.random() * -25}s`,
-            '--duration': `${Math.random() * 10 + 15}s`,
-        };
-        return (
-            <div
-                key={i}
-                className="particle"
-                style={{
-                    width: 'var(--size)',
-                    height: 'var(--size)',
-                    left: 'var(--left)',
-                    animationDelay: 'var(--delay)',
-                    animationDuration: 'var(--duration)',
-                }}
-            />
-        );
-    });
-
-    return <div className="bg-animation">{particles}</div>;
-};
-
-
 export default function Home() {
 
   return (
     <div className="flex flex-col animate-fadeIn">
       {/* Hero Section */}
       <section className="relative h-[60vh] md:h-[80vh] flex items-center justify-center text-center text-white overflow-hidden bg-background dark:bg-black">
-        <AnimatedBackground />
         <div className="container mx-auto px-4 z-10">
           <h1 className="text-5xl md:text-7xl font-extrabold font-headline mb-4 tracking-tight text-foreground" style={{fontWeight: 1000}}>
             Building Exceptional Digital Experiences

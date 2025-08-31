@@ -67,38 +67,16 @@
   }
 }
 
-/* Animated Background */
-.bg-animation {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  z-index: 0;
+/* Scroll gear animation */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-.particle {
-  position: absolute;
-  background: hsl(var(--primary) / 0.2);
-  border-radius: 50%;
-  animation: float 25s infinite linear;
-  opacity: 0;
-}
-
-@keyframes float {
-  0% {
-    transform: translateY(100vh) scale(0);
-    opacity: 0;
-  }
-  1% {
-    opacity: 1;
-  }
-  90% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-10vh) scale(1.5);
-    opacity: 0;
-  }
+.animate-spin-slow {
+  animation: spin 3s linear infinite;
 }

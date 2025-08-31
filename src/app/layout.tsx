@@ -5,6 +5,7 @@ import { Footer } from '@/components/Footer';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 import { ThemeProvider } from '@/components/ThemeProvider';
+import { ScrollProgress } from '@/components/ScrollProgress';
 
 export const metadata: Metadata = {
   title: 'Chohan Space | Web Development Agency',
@@ -30,6 +31,7 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
         >
+            <ScrollProgress />
             <Header />
             <main className="flex-grow">{children}</main>
             <Footer />
