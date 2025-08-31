@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Loader2, PlusCircle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -102,9 +103,11 @@ export function AddNewPost() {
                         Fill out the details below to publish a new article to your blog.
                     </DialogDescription>
                 </DialogHeader>
-                <div className="py-4">
-                    <AddBlogForm setOpen={setOpen} />
-                </div>
+                <ScrollArea className="h-[60vh] md:h-auto">
+                    <div className="py-4 pr-6">
+                        <AddBlogForm setOpen={setOpen} />
+                    </div>
+                </ScrollArea>
             </DialogContent>
         </Dialog>
     )
