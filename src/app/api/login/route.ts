@@ -14,10 +14,8 @@ export async function POST(req: NextRequest) {
   }
 
   if (password === adminPassword) {
-    // Password is correct, create a JWT
     const token = jwt.sign({ user: 'admin' }, jwtSecret, { expiresIn: '1h' });
 
-    // Set the token in an httpOnly cookie
     cookies().set('auth_token', token, {
       httpOnly: true,
       secure: process.env.NODE_ENV !== 'development',
@@ -28,7 +26,6 @@ export async function POST(req: NextRequest) {
 
     return new NextResponse('Login successful', { status: 200 });
   } else {
-    // Password is incorrect
     return new NextResponse('Invalid password', { status: 401 });
   }
 }
