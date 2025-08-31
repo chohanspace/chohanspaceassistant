@@ -5,10 +5,11 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Bot, Send, User, Loader } from 'lucide-react';
+import { Bot, Send, User, Loader, Contact } from 'lucide-react';
 import { handleQuestion } from './actions';
 import { cn } from '@/lib/utils';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import Link from 'next/link';
 
 interface Message {
   id: number;
@@ -71,12 +72,19 @@ export default function Home() {
     <main className="flex h-full items-center justify-center p-4">
       <Card className="w-full max-w-2xl h-[90vh] flex flex-col shadow-2xl rounded-2xl">
         <CardHeader className="border-b">
-          <CardTitle className="text-2xl font-headline flex items-center gap-3">
-            <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center">
-              <Bot className="h-7 w-7 text-primary" />
-            </div>
-            Chohan Space Assistant
-          </CardTitle>
+          <div className="flex justify-between items-center">
+            <CardTitle className="text-2xl font-headline flex items-center gap-3">
+              <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center">
+                <Bot className="h-7 w-7 text-primary" />
+              </div>
+              Chohan Space Assistant
+            </CardTitle>
+            <Button asChild variant="outline">
+              <Link href="https://thechohan.space/contact" target="_blank">
+                <Contact className="mr-2" /> Contact Us
+              </Link>
+            </Button>
+          </div>
           <CardDescription>I can answer questions about our web development services and contact info.</CardDescription>
         </CardHeader>
         <CardContent className="flex-1 overflow-hidden p-0">

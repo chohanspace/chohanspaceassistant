@@ -60,6 +60,7 @@ Chohan Space is a web developing company. Our official website is thechohan.spac
 
 Our contact information is:
 - Email: support@chohanspace.com
+- Contact Form: https://thechohan.space/contact
 `,  prompt: `{{question}}`,
 });
 

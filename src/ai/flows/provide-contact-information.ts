@@ -43,7 +43,7 @@ const provideContactInformationPrompt = ai.definePrompt({
   output: {schema: ProvideContactInformationOutputSchema},
   prompt: `You were unable to answer the following user query: {{{query}}}.
   Please provide a polite message suggesting the user contact support with the contact information.
-  Our support email is support@chohanspace.com.
+  Our support email is support@chohanspace.com and our contact page is https://thechohan.space/contact.
   Keep the message short and friendly.
   Do not invent details about the business that aren’t in the context provided.`,
 });
