@@ -1,13 +1,11 @@
 import { database } from '@/lib/firebase';
 import { ref, get, query } from 'firebase/database';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { AdminLogoutButton } from './AdminLogoutButton';
 import { SubmissionList } from './SubmissionList';
-import Link from 'next/link';
-import { PlusCircle } from 'lucide-react';
 import type { BlogPost } from '@/lib/data';
 import BlogManagementList from './BlogManagementList';
+import { AddNewPost } from './AddNewPost';
 
 export type Submission = {
     name: string;
@@ -79,11 +77,7 @@ export default async function AdminPage() {
                 <section>
                     <div className="flex justify-between items-center mb-6">
                         <h2 className="text-2xl font-bold">Blog Posts</h2>
-                        <Button asChild>
-                            <Link href="/admin/add-blog">
-                                <PlusCircle className="mr-2 h-4 w-4" /> Add New Post
-                            </Link>
-                        </Button>
+                        <AddNewPost />
                     </div>
                      <Card>
                         <CardHeader>

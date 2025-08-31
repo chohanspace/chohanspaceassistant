@@ -1,15 +1,15 @@
 'use client';
 
-import { useActionState, useEffect, useRef } from 'react';
+import { useActionState, useEffect, useRef, useState } from 'react';
 import { useFormStatus } from 'react-dom';
-import { createBlogPost } from '../actions';
+import { createBlogPost } from './actions';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
-import { Loader2 } from 'lucide-react';
+import { Loader2, PlusCircle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { useRouter } from 'next/navigation';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -26,10 +26,9 @@ function SubmitButton() {
   );
 }
 
-export function AddBlogForm() {
+function AddBlogForm({ setOpen }: { setOpen: (open: boolean) => void }) {
   const [state, formAction] = useActionState(createBlogPost, { success: false, message: '' });
   const { toast } = useToast();
-  const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
 
 
@@ -41,7 +40,7 @@ export function AddBlogForm() {
           description: state.message,
         });
         formRef.current?.reset();
-        router.push('/admin');
+        setOpen(false);
       } else {
         toast({
           title: 'Error',
@@ -50,7 +49,7 @@ export function AddBlogForm() {
         });
       }
     }
-  }, [state, toast, router]);
+  }, [state, toast, setOpen]);
 
   return (
     <form ref={formRef} action={formAction} className="space-y-6">
@@ -64,7 +63,7 @@ export function AddBlogForm() {
       </div>
       <div className="space-y-2">
         <Label htmlFor="content">Content</Label>
-        <Textarea id="content" name="content" placeholder="Write your full blog post here. Markdown is not supported yet." className="min-h-[300px]" required />
+        <Textarea id="content" name="content" placeholder="Write your full blog post here. Markdown is not supported yet." className="min-h-[200px]" required />
       </div>
        <div className="space-y-2">
         <Label htmlFor="author">Author</Label>
@@ -78,7 +77,35 @@ export function AddBlogForm() {
         <Label htmlFor="dataAiHint">AI Image Hint</Label>
         <Input id="dataAiHint" name="dataAiHint" placeholder="e.g., 'galaxy stars' (max two words)" />
       </div>
-      <SubmitButton />
+      <DialogFooter>
+        <SubmitButton />
+      </DialogFooter>
     </form>
   );
+}
+
+
+export function AddNewPost() {
+    const [open, setOpen] = useState(false);
+
+    return (
+        <Dialog open={open} onOpenChange={setOpen}>
+            <DialogTrigger asChild>
+                <Button>
+                    <PlusCircle className="mr-2 h-4 w-4" /> Add New Post
+                </Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-[625px]">
+                <DialogHeader>
+                    <DialogTitle>Create a New Blog Post</DialogTitle>
+                    <DialogDescription>
+                        Fill out the details below to publish a new article to your blog.
+                    </DialogDescription>
+                </DialogHeader>
+                <div className="py-4">
+                    <AddBlogForm setOpen={setOpen} />
+                </div>
+            </DialogContent>
+        </Dialog>
+    )
 }
