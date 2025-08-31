@@ -77,7 +77,7 @@ export default function Home() {
             </div>
             Chohan Space Assistant
           </CardTitle>
-          <CardDescription>I can answer questions about pricing, features, and contact info.</CardDescription>
+          <CardDescription>I can answer questions about our web development services and contact info.</CardDescription>
         </CardHeader>
         <CardContent className="flex-1 overflow-hidden p-0">
           <ScrollArea className="h-full">
@@ -140,7 +140,7 @@ export default function Home() {
           <form onSubmit={handleSubmit} className="flex w-full items-center gap-2">
             <Input
               type="text"
-              placeholder="Ask about our co-working space..."
+              placeholder="Ask about our web development services..."
               value={input}
               onChange={(e) => setInput(e.target.value)}
               disabled={isLoading}
