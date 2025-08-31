@@ -23,44 +23,6 @@ export type Submission = {
     id: string;
 };
 
-async function getSubmissions(): Promise<Submission[]> {
-    const submissionsRef = ref(database, 'submissions');
-    const dbQuery = query(submissionsRef);
-    try {
-        const snapshot = await get(dbQuery);
-        if (snapshot.exists()) {
-            const submissionsData = snapshot.val();
-            return Object.entries(submissionsData).map(([key, value]) => ({
-                id: key,
-                ...(value as Omit<Submission, 'id'>)
-            })).reverse();
-        }
-        return [];
-    } catch (error) {
-        console.error("Error fetching submissions from Firebase:", error);
-        return [];
-    }
-}
-
-async function getBlogPosts(): Promise<BlogPost[]> {
-    const postsRef = ref(database, 'blogPosts');
-    const dbQuery = query(postsRef);
-    try {
-        const snapshot = await get(dbQuery);
-        if (snapshot.exists()) {
-            const postsData = snapshot.val();
-            return Object.entries(postsData).map(([key, value]) => ({
-                ...(value as BlogPost),
-                id: key,
-            })).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-        }
-        return [];
-    } catch (error) {
-        console.error("Error fetching blog posts from Firebase:", error);
-        return [];
-    }
-}
-
 function AdminLoginPage({ onLoginSuccess }: { onLoginSuccess: () => void }) {
     const [password, setPassword] = useState('');
     const [isLoading, setIsLoading] = useState(false);
@@ -159,6 +121,45 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
     const [posts, setPosts] = useState<BlogPost[]>([]);
     const [isLoading, setIsLoading] = useState(true);
 
+    async function getSubmissions(): Promise<Submission[]> {
+        const submissionsRef = ref(database, 'submissions');
+        const dbQuery = query(submissionsRef);
+        try {
+            const snapshot = await get(dbQuery);
+            if (snapshot.exists()) {
+                const submissionsData = snapshot.val();
+                return Object.entries(submissionsData).map(([key, value]) => ({
+                    id: key,
+                    ...(value as Omit<Submission, 'id'>)
+                })).reverse();
+            }
+            return [];
+        } catch (error) {
+            console.error("Error fetching submissions from Firebase:", error);
+            return [];
+        }
+    }
+
+    async function getBlogPosts(): Promise<BlogPost[]> {
+        const postsRef = ref(database, 'blogPosts');
+        const dbQuery = query(postsRef);
+        try {
+            const snapshot = await get(dbQuery);
+            if (snapshot.exists()) {
+                const postsData = snapshot.val();
+                return Object.entries(postsData).map(([key, value]) => ({
+                    ...(value as BlogPost),
+                    id: key,
+                })).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+            }
+            return [];
+        } catch (error) {
+            console.error("Error fetching blog posts from Firebase:", error);
+            return [];
+        }
+    }
+
+
     const fetchData = async () => {
         setIsLoading(true);
         const [submissionsData, postsData] = await Promise.all([getSubmissions(), getBlogPosts()]);
@@ -200,7 +201,7 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
                                 </CardDescription>
                             </CardHeader>
                             <CardContent>
-                                <BlogManagementList initialPosts={posts} />
+                                <BlogManagementList initialPosts={posts} onPostDeleted={fetchData} />
                             </CardContent>
                         </Card>
                     </section>

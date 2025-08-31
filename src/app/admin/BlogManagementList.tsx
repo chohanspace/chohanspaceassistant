@@ -20,8 +20,7 @@ import { deleteBlogPost } from './actions';
 import { useToast } from '@/hooks/use-toast';
 import { Separator } from '@/components/ui/separator';
 
-export default function BlogManagementList({ initialPosts }: { initialPosts: BlogPost[] }) {
-  const [posts, setPosts] = useState(initialPosts);
+export default function BlogManagementList({ initialPosts, onPostDeleted }: { initialPosts: BlogPost[], onPostDeleted: () => void }) {
   const [isDeleting, setIsDeleting] = useState<string | null>(null);
   const { toast } = useToast();
 
@@ -30,11 +29,11 @@ export default function BlogManagementList({ initialPosts }: { initialPosts: Blo
     const result = await deleteBlogPost(postId);
     
     if (result.success) {
-      setPosts(posts.filter(p => p.id !== postId));
       toast({
         title: 'Success',
         description: 'Blog post deleted successfully.',
       });
+      onPostDeleted(); // Refresh the list
     } else {
       toast({
         title: 'Error',
@@ -45,7 +44,7 @@ export default function BlogManagementList({ initialPosts }: { initialPosts: Blo
     setIsDeleting(null);
   };
 
-  if (posts.length === 0) {
+  if (initialPosts.length === 0) {
     return (
       <div className="text-center py-12 text-muted-foreground">
         <p>You haven't written any blog posts yet. Click "Add New Post" to get started.</p>
@@ -55,7 +54,7 @@ export default function BlogManagementList({ initialPosts }: { initialPosts: Blo
 
   return (
     <div className="space-y-6">
-      {posts.map((post, index) => (
+      {initialPosts.map((post, index) => (
         <div key={post.id}>
             <div className="flex justify-between items-start gap-4">
                 <div>
@@ -94,7 +93,7 @@ export default function BlogManagementList({ initialPosts }: { initialPosts: Blo
                     </AlertDialogContent>
                 </AlertDialog>
             </div>
-             {index < posts.length - 1 && <Separator className="mt-6" />}
+             {index < initialPosts.length - 1 && <Separator className="mt-6" />}
         </div>
       ))}
     </div>
