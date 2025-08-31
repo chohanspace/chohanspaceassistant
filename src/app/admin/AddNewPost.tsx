@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useActionState, useEffect, useRef, useState } from 'react';
@@ -27,7 +28,7 @@ function SubmitButton() {
   );
 }
 
-function AddBlogForm({ setOpen }: { setOpen: (open: boolean) => void }) {
+function AddBlogForm({ setOpen, onPostCreated }: { setOpen: (open: boolean) => void, onPostCreated: () => void }) {
   const [state, formAction] = useActionState(createBlogPost, { success: false, message: '' });
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
@@ -42,6 +43,7 @@ function AddBlogForm({ setOpen }: { setOpen: (open: boolean) => void }) {
         });
         formRef.current?.reset();
         setOpen(false);
+        onPostCreated();
       } else {
         toast({
           title: 'Error',
@@ -50,7 +52,7 @@ function AddBlogForm({ setOpen }: { setOpen: (open: boolean) => void }) {
         });
       }
     }
-  }, [state, toast, setOpen]);
+  }, [state, toast, setOpen, onPostCreated]);
 
   return (
     <form ref={formRef} action={formAction} className="space-y-6">
@@ -86,7 +88,7 @@ function AddBlogForm({ setOpen }: { setOpen: (open: boolean) => void }) {
 }
 
 
-export function AddNewPost() {
+export function AddNewPost({ onPostCreated }: { onPostCreated: () => void }) {
     const [open, setOpen] = useState(false);
 
     return (
@@ -105,7 +107,7 @@ export function AddNewPost() {
                 </DialogHeader>
                 <ScrollArea className="h-[60vh] md:h-auto">
                     <div className="py-4 pr-6">
-                        <AddBlogForm setOpen={setOpen} />
+                        <AddBlogForm setOpen={setOpen} onPostCreated={onPostCreated} />
                     </div>
                 </ScrollArea>
             </DialogContent>

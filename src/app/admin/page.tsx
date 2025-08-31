@@ -159,14 +159,15 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
     const [posts, setPosts] = useState<BlogPost[]>([]);
     const [isLoading, setIsLoading] = useState(true);
 
+    const fetchData = async () => {
+        setIsLoading(true);
+        const [submissionsData, postsData] = await Promise.all([getSubmissions(), getBlogPosts()]);
+        setSubmissions(submissionsData);
+        setPosts(postsData);
+        setIsLoading(false);
+    }
+
     useEffect(() => {
-        async function fetchData() {
-            setIsLoading(true);
-            const [submissionsData, postsData] = await Promise.all([getSubmissions(), getBlogPosts()]);
-            setSubmissions(submissionsData);
-            setPosts(postsData);
-            setIsLoading(false);
-        }
         fetchData();
     }, []);
 
@@ -189,7 +190,7 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
                     <section>
                         <div className="flex justify-between items-center mb-6">
                             <h2 className="text-2xl font-bold">Blog Posts</h2>
-                            <AddNewPost />
+                            <AddNewPost onPostCreated={fetchData} />
                         </div>
                         <Card>
                             <CardHeader>
@@ -199,7 +200,7 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
                                 </CardDescription>
                             </CardHeader>
                             <CardContent>
-                            <BlogManagementList initialPosts={posts} />
+                                <BlogManagementList initialPosts={posts} />
                             </CardContent>
                         </Card>
                     </section>
