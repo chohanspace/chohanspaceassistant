@@ -37,7 +37,7 @@ function slugify(text: string) {
         .replace(/[^\w-]+/g, '');
 }
 
-export async function createBlogPost(formData: FormData) {
+export async function createBlogPost(prevState: { success: boolean; message: string; }, formData: FormData) {
     const data = Object.fromEntries(formData.entries());
     const parsed = blogPostSchema.safeParse(data);
 
