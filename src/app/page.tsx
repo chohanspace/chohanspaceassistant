@@ -29,7 +29,7 @@ export default function Home() {
   return (
     <div className="flex flex-col animate-fadeIn">
       {/* Hero Section */}
-      <section className="relative h-[60vh] md:h-[80vh] flex items-center justify-center text-center text-white overflow-hidden bg-background dark:bg-black">
+      <section className="relative min-h-[80vh] flex items-center justify-center text-center text-white overflow-hidden bg-background dark:bg-black py-16">
         <div className="container mx-auto px-4 z-10">
           <h1 className="text-5xl md:text-7xl font-extrabold font-headline mb-4 tracking-tight text-foreground" style={{fontWeight: 1000}}>
             Building Exceptional Digital Experiences
