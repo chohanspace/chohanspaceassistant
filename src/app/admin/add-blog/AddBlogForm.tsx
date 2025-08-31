@@ -1,6 +1,6 @@
 'use client';
 
-import { useFormState } from 'react-dom';
+import { useActionState, useEffect, useRef } from 'react';
 import { useFormStatus } from 'react-dom';
 import { createBlogPost } from '../actions';
 import { Label } from '@/components/ui/label';
@@ -9,7 +9,6 @@ import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 
 function SubmitButton() {
@@ -28,7 +27,7 @@ function SubmitButton() {
 }
 
 export function AddBlogForm() {
-  const [state, formAction] = useFormState(createBlogPost, { success: false, message: '' });
+  const [state, formAction] = useActionState(createBlogPost, { success: false, message: '' });
   const { toast } = useToast();
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
