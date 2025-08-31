@@ -27,10 +27,24 @@ const aiFeatures = [
 export default function Home() {
 
   return (
-    <div className="flex flex-col animate-fadeIn">
+    <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="relative min-h-[80vh] flex items-center justify-center text-center text-white overflow-hidden bg-background dark:bg-black py-16">
-        <div className="container mx-auto px-4 z-10">
+      <section className="relative min-h-[calc(100vh-80px)] flex items-center justify-center text-center text-white overflow-hidden bg-background dark:bg-black py-16">
+        <div className="absolute inset-0 z-0">
+          <ul className="circles">
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+          </ul>
+        </div>
+        <div className="container mx-auto px-4 z-10 animate-fadeIn">
           <h1 className="text-5xl md:text-7xl font-extrabold font-headline mb-4 tracking-tight text-foreground" style={{fontWeight: 1000}}>
             Building Exceptional Digital Experiences
           </h1>
@@ -46,7 +60,7 @@ export default function Home() {
       </section>
       
       {/* Services Section */}
-      <section className="py-16 md:py-24">
+      <section className="py-16 md:py-24 scroll-animate" style={{ animationDelay: '0.2s' }}>
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold font-headline">What We Do</h2>
@@ -93,7 +107,7 @@ export default function Home() {
       </section>
 
       {/* AI Projects Section */}
-      <section className="py-16 md:py-24 bg-background">
+      <section className="py-16 md:py-24 bg-background scroll-animate" style={{ animationDelay: '0.4s' }}>
         <div className="container mx-auto px-4">
             <div className="text-center mb-12">
                 <h2 className="text-3xl md:text-4xl font-bold font-headline">Our AI-Powered Tools</h2>
@@ -129,7 +143,7 @@ export default function Home() {
       </section>
       
       {/* Chohan Space I/O Section */}
-      <section className="py-16 md:py-24 bg-white dark:bg-black">
+      <section className="py-16 md:py-24 bg-white dark:bg-black scroll-animate" style={{ animationDelay: '0.6s' }}>
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-4xl md:text-6xl font-extrabold mb-4 bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 text-transparent bg-clip-text">
             Chohan Space I/O
@@ -144,7 +158,7 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 md:py-24 bg-background">
+      <section className="py-16 md:py-24 bg-background scroll-animate" style={{ animationDelay: '0.8s' }}>
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl md:text-4xl font-bold font-headline">Have a Project?</h2>
           <p className="text-muted-foreground mt-2 max-w-2xl mx-auto mb-8">
