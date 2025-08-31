@@ -1,6 +1,6 @@
 import type { BlogPost } from '@/lib/data';
 import { database } from '@/lib/firebase';
-import { ref, get, query, orderByChild, equalTo, limitToFirst } from 'firebase/database';
+import { ref, get, query } from 'firebase/database';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { Badge } from '@/components/ui/badge';
@@ -15,17 +15,19 @@ type BlogPostPageProps = {
 
 async function getPost(slug: string): Promise<BlogPost | null> {
     const postsRef = ref(database, 'blogPosts');
-    const q = query(postsRef, orderByChild('slug'), equalTo(slug), limitToFirst(1));
-    
     try {
-        const snapshot = await get(q);
+        const snapshot = await get(postsRef);
         if (snapshot.exists()) {
             const postsData = snapshot.val();
-            const key = Object.keys(postsData)[0];
-            return {
-                id: key,
-                ...postsData[key]
-            };
+            // Find the post with the matching slug
+            const postEntry = Object.entries(postsData).find(([key, post]) => (post as BlogPost).slug === slug);
+            if (postEntry) {
+                const [key, post] = postEntry;
+                return {
+                    id: key,
+                    ...(post as Omit<BlogPost, 'id'>)
+                };
+            }
         }
         return null;
     } catch (error) {
